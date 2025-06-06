@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PhoneCall, Clock, MapPin, Truck, MessageCircle, Coins, Phone } from "lucide-react";
 
-import Header from "@/components/Footer";
-import Footer from "@/components/Footer";
 
 export default function Home() {
 
@@ -161,8 +159,6 @@ export default function Home() {
           ))}
         </div>
       </motion.section>
-
-      <Footer />
     </div>
   );
 }

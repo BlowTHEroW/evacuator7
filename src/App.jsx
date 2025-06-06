@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, PhoneCall } from "lucide-react";
 
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import Info from "./pages/Info";
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="/contacts" element={<Contacts />} />
           </Routes>
         </main>
+          <Footer />
       </div>
   );
 }

@@ -3,7 +3,7 @@ import {Button} from "@/components/ui/button";
 import {Phone} from "lucide-react";
 import React from "react";
 import PricingCalculator from "@/components/PricingCalculator";
-import Footer from "@/components/Footer";
+
 
 export default function Pricing() {
   return (
@@ -22,12 +22,24 @@ export default function Pricing() {
               </Button>
           </motion.section>
 
-          <div className="p-6 max-w-2xl mx-auto">
-              <h1 className="text-2xl font-bold mb-4">Калькулятор стоимости эвакуации</h1>
-              <PricingCalculator />
-          </div>
+          <div className="p-6 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+              {/* Левая колонка: текст */}
+              <div>
+                  <h1 className="text-3xl font-bold mb-4">Рассчитайте стоимость эвакуации</h1>
+                  <p className="text-gray-600 text-lg mb-4">
+                      Используйте калькулятор, чтобы получить примерную стоимость услуг эвакуатора. Укажите тип транспорта,
+                      расстояние и дополнительную информацию — и вы узнаете, сколько будет стоить эвакуация в вашем случае.
+                  </p>
+                  <p className="text-gray-500 text-sm">
+                      Обратите внимание: итоговая сумма может отличаться в зависимости от условий погрузки, времени суток и наличия дополнительных услуг.
+                  </p>
+              </div>
 
-          <Footer />
+              {/* Правая колонка: калькулятор */}
+              <div>
+                  <PricingCalculator />
+              </div>
+          </div>
     </div>
   );
 }
