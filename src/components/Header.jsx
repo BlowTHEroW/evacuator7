@@ -39,9 +39,13 @@ export default function Header() {
                             Регионы <ChevronDown className="ml-1 w-4 h-4" />
                         </button>
                         <div className="absolute left-0 top-full mt-2 hidden group-hover:block bg-white border rounded shadow-md z-50">
-                            <Link to="/regions/minsk" className="block px-4 py-2 text-sm hover:bg-gray-100">Минск</Link>
-                            <Link to="/regions/brest" className="block px-4 py-2 text-sm hover:bg-gray-100">Брест</Link>
-                            <Link to="/regions/gomel" className="block px-4 py-2 text-sm hover:bg-gray-100">Гомель</Link>
+                            <Link to="/regions/minsk" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Минский район</Link>
+                            <Link to="/regions/brest" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Брест и область</Link>
+                            <Link to="/regions/gomel" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Гомель и область</Link>
+                            <Link to="/regions/gomel" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Витебск и область</Link>
+                            <Link to="/regions/gomel" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Гродно и область</Link>
+                            <Link to="/regions/gomel" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Могилев и область</Link>
+                            <Link to="/regions/gomel" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Минская область</Link>
                         </div>
                     </div>
 
@@ -69,15 +73,15 @@ export default function Header() {
                     </button>
                     {dropdown.services && (
                         <div className="ml-4 space-y-1">
-                            <Link to="/services/evacuation" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Легковые автомобили</Link>
-                            <Link to="/services/evacuation" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Микроавтобусы</Link>
-                            <Link to="/services/evacuation" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Внедорожники</Link>
-                            <Link to="/services/evacuation" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Спецтехника</Link>
-                            <Link to="/services/evacuation" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Мотоциклы</Link>
-                            <Link to="/services/repair" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Автобусы</Link>
-                            <Link to="/services/transport" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Фуры</Link>
-                            <Link to="/services/transport" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Грузовой</Link>
-                            <Link to="/services/transport" className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">С манипулятором</Link>
+                            <Link to="/services/evacuation" className="block whitespace-nowrap">Легковые автомобили</Link>
+                            <Link to="/services/evacuation" className="block whitespace-nowrap">Микроавтобусы</Link>
+                            <Link to="/services/evacuation" className="block whitespace-nowrap">Внедорожники</Link>
+                            <Link to="/services/evacuation" className="block whitespace-nowrap">Спецтехника</Link>
+                            <Link to="/services/evacuation" className="block whitespace-nowrap">Мотоциклы</Link>
+                            <Link to="/services/repair" className="block whitespace-nowrap">Автобусы</Link>
+                            <Link to="/services/transport" className="block whitespace-nowrap">Фуры</Link>
+                            <Link to="/services/transport" className="block whitespace-nowrap">Грузовой</Link>
+                            <Link to="/services/transport" className="block whitespace-nowrap">С манипулятором</Link>
                         </div>
                     )}
 
@@ -88,9 +92,13 @@ export default function Header() {
                     </button>
                     {dropdown.regions && (
                         <div className="ml-4 space-y-1">
-                            <Link to="/regions/minsk" className="block">Минск</Link>
-                            <Link to="/regions/brest" className="block">Брест</Link>
-                            <Link to="/regions/gomel" className="block">Гомель</Link>
+                            <Link to="/regions/minsk" className="block whitespace-nowrap">Минский район</Link>
+                            <Link to="/regions/brest" className="block whitespace-nowrap">Брест и область</Link>
+                            <Link to="/regions/gomel" className="block whitespace-nowrap">Гомель и область</Link>
+                            <Link to="/regions/gomel" className="block whitespace-nowrap">Витебск и область</Link>
+                            <Link to="/regions/gomel" className="block whitespace-nowrap">Гродно и область</Link>
+                            <Link to="/regions/gomel" className="block whitespace-nowrap">Могилев и область</Link>
+                            <Link to="/regions/gomel" className="block whitespace-nowrap">Минская область</Link>
                         </div>
                     )}
 

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { PhoneCall, Clock, MapPin, Truck, MessageCircle, Coins } from "lucide-react";
+import { PhoneCall, Clock, MapPin, Truck, MessageCircle, Coins, Phone } from "lucide-react";
 
 export default function Home() {
 
@@ -37,7 +37,7 @@ export default function Home() {
         <h1 className="text-3xl font-bold mb-2">Эвакуатор в Минске от 60 руб.</h1>
         <p className="text-lg">Прибудем за 15 минут. Работаем 24/7 по всей Беларуси.</p>
         <Button className="mt-6 bg-white text-orange-500 font-bold px-6 py-3 rounded-full text-lg">
-          ������ Срочный вызов
+            <Phone /><Phone /><Phone /> Срочный вызов
         </Button>
       </motion.section>
 
