@@ -1,7 +1,8 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, PhoneCall, ChevronDown } from "lucide-react";
+import {Menu, X, PhoneCall, ChevronDown, Truck, Clock, MapPin, Phone} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
