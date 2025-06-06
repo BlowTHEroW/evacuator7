@@ -2,6 +2,7 @@ import {motion} from "framer-motion";
 import {Button} from "@/components/ui/button";
 import {Phone} from "lucide-react";
 import React from "react";
+import PricingCalculator from "@/components/PricingCalculator";
 
 export default function Pricing() {
   return (
@@ -19,6 +20,11 @@ export default function Pricing() {
                   <Phone /><Phone /><Phone /> Срочный вызов
               </Button>
           </motion.section>
+
+          <div className="p-6 max-w-2xl mx-auto">
+              <h1 className="text-2xl font-bold mb-4">Калькулятор стоимости эвакуации</h1>
+              <PricingCalculator />
+          </div>
     </div>
   );
 }
