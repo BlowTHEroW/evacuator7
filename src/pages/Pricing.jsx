@@ -3,6 +3,7 @@ import {Button} from "@/components/ui/button";
 import {Phone} from "lucide-react";
 import React from "react";
 import PricingCalculator from "@/components/PricingCalculator";
+import Footer from "@/components/Footer";
 
 export default function Pricing() {
   return (
@@ -25,6 +26,8 @@ export default function Pricing() {
               <h1 className="text-2xl font-bold mb-4">Калькулятор стоимости эвакуации</h1>
               <PricingCalculator />
           </div>
+
+          <Footer />
     </div>
   );
 }

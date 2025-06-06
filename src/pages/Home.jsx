@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PhoneCall, Clock, MapPin, Truck, MessageCircle, Coins, Phone } from "lucide-react";
 
+import Header from "@/components/Footer";
+import Footer from "@/components/Footer";
+
 export default function Home() {
 
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
@@ -159,9 +162,7 @@ export default function Home() {
         </div>
       </motion.section>
 
-      <footer className="bg-gray-800 text-white py-8 text-center">
-        <p>© {new Date().getFullYear()} SpasMinsk. Все права защищены.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }
