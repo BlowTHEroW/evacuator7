@@ -55,7 +55,8 @@ export default function Header() {
                 </nav>
 
                 <div className="hidden md:block">
-                    <Button className="bg-orange-500 text-white px-4 py-2 rounded-full">
+                    <Button className="bg-orange-500 text-white px-4 py-2 rounded-full"
+                            onClick={() => window.location.href = "tel:+375291184848"}>
                         <PhoneCall className="mr-2 w-4 h-4" /> Вызвать эвакуатор
                     </Button>
                 </div>
@@ -106,7 +107,8 @@ export default function Header() {
                     <Link to="/pricing" className="block">Стоимость</Link>
                     <Link to="/contacts" className="block">Контакты</Link>
 
-                    <Button className="mt-4 w-full bg-orange-500 text-white py-2 rounded-full flex justify-center items-center">
+                    <Button className="mt-4 w-full bg-orange-500 text-white py-2 rounded-full flex justify-center items-center"
+                            onClick={() => window.location.href = "tel:+375291184848"}>
                         <PhoneCall className="mr-2 w-4 h-4" /> Вызвать эвакуатор
                     </Button>
                 </div>
