@@ -1,8 +1,4 @@
-import { useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Menu, X, PhoneCall } from "lucide-react";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -27,7 +23,7 @@ export default function App() {
             <Route path="/regions" element={<Regions />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/contacts" element={<Contacts />} />
-            <Route path="/article" element={<Article />} />
+            <Route path="/info/:slug" element={<Article />} />
           </Routes>
         </main>
           <Footer />
