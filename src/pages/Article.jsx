@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const articles = {
     "evacuator-app-vs-browser": {
         title: "Эвакуатор из браузера или приложения: что выбрать?",
-        image: "/new/images/info.png",
+        image: "/images/info.png",
         readTime: "3 мин. чтения",
         author: "SpasMinsk",
         content: (
