@@ -1,44 +1,32 @@
-import {motion} from "framer-motion";
-import {Button} from "@/components/ui/button";
-import {Phone} from "lucide-react";
 import React from "react";
 import PricingCalculator from "@/components/PricingCalculator";
 
-
 export default function Pricing() {
-  return (
-      <div className="min-h-screen bg-white text-gray-900">
+    return (
+        <div className="min-h-screen bg-white text-gray-900 w-full">
+            <section className="bg-gradient-to-r from-orange-500 to-yellow-400 text-white py-12 px-6 text-center">
+                <h1 className="text-3xl md:text-4xl font-bold mb-2">Рассчитайте стоимость эвакуации</h1>
+                <p className="text-lg md:text-xl">Укажите параметры — и узнайте цену за 10 секунд.</p>
+            </section>
 
-          <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="bg-gradient-to-r from-orange-500 to-yellow-400 text-white py-12 px-6 text-center"
-          >
-              <h1 className="text-3xl font-bold mb-2">Стоимость</h1>
-              <p className="text-lg">Че нибудь напишем или удалим.</p>
-              <Button className="mt-6 bg-white text-orange-500 font-bold px-6 py-3 rounded-full text-lg">
-                  <Phone /><Phone /><Phone /> Срочный вызов
-              </Button>
-          </motion.section>
+            <div className="w-full px-4 md:px-12 py-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+                {/* Левая колонка — описание */}
+                <div className="space-y-4">
+                    <h2 className="text-2xl font-semibold">Как работает калькулятор</h2>
+                    <p className="text-gray-700">
+                        Просто выберите тип транспорта, введите расстояние и выберите тип эвакуатора. Система сразу покажет примерную стоимость.
+                    </p>
+                    <p className="text-gray-500 text-sm">
+                        Итоговая цена может зависеть от условий погрузки, времени суток, погодных условий и удалённости региона.
+                    </p>
+                </div>
 
-          <div className="p-6 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-              {/* Левая колонка: текст */}
-              <div>
-                  <h1 className="text-3xl font-bold mb-4">Рассчитайте стоимость эвакуации</h1>
-                  <p className="text-gray-600 text-lg mb-4">
-                      Используйте калькулятор, чтобы получить примерную стоимость услуг эвакуатора. Укажите тип транспорта,
-                      расстояние и дополнительную информацию — и вы узнаете, сколько будет стоить эвакуация в вашем случае.
-                  </p>
-                  <p className="text-gray-500 text-sm">
-                      Обратите внимание: итоговая сумма может отличаться в зависимости от условий погрузки, времени суток и наличия дополнительных услуг.
-                  </p>
-              </div>
-              {/* Правая колонка: калькулятор */}
-              <div>
-                  <PricingCalculator />
-              </div>
-          </div>
-    </div>
-  );
+                {/* Правая колонка — калькулятор */}
+                <div className="bg-gray-50 p-6 rounded-xl shadow">
+                    <h3 className="text-xl font-semibold mb-4 text-center">Калькулятор</h3>
+                    <PricingCalculator />
+                </div>
+            </div>
+        </div>
+    );
 }
