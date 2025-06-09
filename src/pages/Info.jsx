@@ -8,7 +8,7 @@ const infoItems = [
         subtitle: "3 мин. чтения",
         author: "SpasMinsk",
         image: "/new/images/info.png",
-        link: "/info/evacuator-app-vs-browser",
+        link: "/article",
     },
     {
         title: "Топ 5 ситуаций, когда без эвакуатора не обойтись",
@@ -50,7 +50,7 @@ const infoItems = [
         subtitle: "3 мин. чтения",
         author: "SpasMinsk",
         image: "/new/images/info.png",
-        link: "/info/evacuator-app-vs-browser",
+        link: "article",
     },
     {
         title: "Топ 5 ситуаций, когда без эвакуатора не обойтись",

@@ -12,6 +12,7 @@ import Info from "./pages/Info";
 import Regions from "./pages/Regions";
 import Pricing from "./pages/Pricing";
 import Contacts from "./pages/Contacts";
+import Article from "@/pages/Article";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/regions" element={<Regions />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/contacts" element={<Contacts />} />
+            <Route path="/article" element={<Article />} />
           </Routes>
         </main>
           <Footer />
