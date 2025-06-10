@@ -20,7 +20,7 @@ export default function Service() {
                 title={service.title}
                 subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
             />
-            <div className="max-w-7xl mx-auto px-4 py-12">
+            <div className="max-w-3xl mx-auto px-4 py-12">
                 <img src={service.image} alt={service.title} className="w-full rounded-xl mb-6" />
                 <div className="prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: service.content }} />
             </div>
