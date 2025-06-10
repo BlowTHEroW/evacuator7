@@ -1,6 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
+import PageHeader from "@/components/PageHeader";
 
 const articles = {
     "evacuator-app-vs-browser": {
@@ -43,36 +44,33 @@ export default function ArticlePage() {
     }
 
     return (
-        <div className="max-w-3xl mx-auto px-4 py-12">
-            <motion.h1
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-3xl font-bold mb-6"
-            >
-                {article.title}
-            </motion.h1>
-
-            <motion.img
-                src={article.image}
-                alt={article.title}
-                className="rounded-lg mb-6 w-full object-cover"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
+        <div className="min-h-screen bg-white text-gray-900">
+            <PageHeader
+                title={article.title}
+                subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
             />
+            <div className="max-w-3xl mx-auto px-4 py-12">
+                <motion.img
+                    src={article.image}
+                    alt={article.title}
+                    className="rounded-lg mb-6 w-full object-cover"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                />
 
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="prose prose-lg max-w-none"
-            >
-                {article.content}
-                <p className="mt-6 text-gray-500 text-sm">
-                    Автор: {article.author} · {article.readTime}
-                </p>
-            </motion.div>
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                    className="prose prose-lg max-w-none"
+                >
+                    {article.content}
+                    <p className="mt-6 text-gray-500 text-sm">
+                        Автор: {article.author} · {article.readTime}
+                    </p>
+                </motion.div>
+            </div>
         </div>
     );
 }
