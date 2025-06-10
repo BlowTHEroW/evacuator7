@@ -9,6 +9,7 @@ import Regions from "./pages/Regions";
 import Pricing from "./pages/Pricing";
 import Contacts from "./pages/Contacts";
 import Article from "@/pages/Article";
+import Service from "@/pages/Service";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/contacts" element={<Contacts />} />
             <Route path="/info/:slug" element={<Article />} />
+            <Route path="/services/:slug" element={<Service />} />
           </Routes>
         </main>
           <Footer />
