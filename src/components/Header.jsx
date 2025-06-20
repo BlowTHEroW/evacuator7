@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate  } from "react-router-dom";
 import {Menu, X, PhoneCall, ChevronDown, Truck, Clock, MapPin, Phone} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [dropdown, setDropdown] = useState({ services: false, regions: false });
+    const navigate = useNavigate();
 
     return (
         <header className="sticky top-0 bg-white shadow z-10">
@@ -17,7 +18,7 @@ export default function Header() {
                     <Link to="/" className="text-sm font-medium text-gray-700 hover:text-orange-500">Главная</Link>
 
                     <div className="relative group">
-                        <button className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1">
+                        <button onClick={() => navigate("/services")}  className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1 ">
                             Услуги эвакуатора <ChevronDown className="ml-1 w-4 h-4" />
                         </button>
                         <div
@@ -50,7 +51,7 @@ export default function Header() {
                           className="text-sm font-medium text-gray-700 hover:text-orange-500">Информация</Link>
 
                     <div className="relative group">
-                        <button className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1">
+                        <button onClick={() => navigate("/regions")} className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1">
                             Регионы <ChevronDown className="ml-1 w-4 h-4" />
                         </button>
                         <div
