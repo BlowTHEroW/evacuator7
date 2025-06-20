@@ -1,0 +1,19 @@
+# public/admin/config.yml
+backend:
+  name: local
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "services"
+    label: "Услуги"
+    folder: "src/data/services"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "URL (slug)", name: "slug", widget: "string" }
+      - { label: "Краткое описание", name: "preview", widget: "text" }
+      - { label: "HTML контент", name: "content", widget: "markdown" }
+      - { label: "Изображение", name: "image", widget: "image" }

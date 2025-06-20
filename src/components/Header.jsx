@@ -3,6 +3,7 @@ import { Link, useNavigate  } from "react-router-dom";
 import {Menu, X, PhoneCall, ChevronDown, Truck, Clock, MapPin, Phone} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import services from "@/data/services";
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -26,24 +27,13 @@ export default function Header() {
                                        invisible opacity-0 group-hover:visible group-hover:opacity-100
                                        transition-opacity duration-200
                                        bg-white border rounded shadow-md z-50 w-max">
-                            <Link to="/services/evakuator-legkovoy"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Легковые автомобили</Link>
-                            <Link to="/services/evacuation"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Микроавтобусы</Link>
-                            <Link to="/services/evacuation"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Внедорожники</Link>
-                            <Link to="/services/evacuation"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Спецтехника</Link>
-                            <Link to="/services/evacuation"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Мотоциклы</Link>
-                            <Link to="/services/repair"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Автобусы</Link>
-                            <Link to="/services/transport"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Фуры</Link>
-                            <Link to="/services/transport"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Грузовой</Link>
-                            <Link to="/services/transport"
-                                  className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">С манипулятором</Link>
+                            {services.map((item) => (
+                                <Link key={item.slug} to={`/services/${item.slug}`}
+                                    className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap"
+                                >
+                                    {item.menu_title}
+                                </Link>
+                            ))}
                         </div>
                     </div>
 
