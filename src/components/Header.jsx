@@ -13,7 +13,8 @@ export default function Header() {
     return (
         <header className="sticky top-0 bg-white shadow z-10">
             <div className="p-4 flex justify-between items-center max-w-7xl mx-auto">
-                <img src="/logo.png" alt="SpasMinsk Logo" className="h-10"/>
+                <a href={'/'}>
+                    <img src="/logo.png" alt="SpasMinsk Logo" className="h-10"/></a>
 
                 <nav className="hidden md:flex items-center gap-4 relative">
                     <Link to="/" className="text-sm font-medium text-gray-700 hover:text-orange-500">Главная</Link>

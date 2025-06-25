@@ -1,6 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import React from "react";
-import ByMap from '@/components/ByMap';  // импорт из jsx-компонента
+import ByMap from '@/components/ByMap';  // SVG как компонент
 import { useNavigate } from "react-router-dom";
 
 export default function Regions() {
@@ -14,12 +14,11 @@ export default function Regions() {
         <div className="min-h-screen bg-white text-gray-900 w-full">
             <PageHeader
                 title="Регионы"
-                subtitle="Мы предоставляем услуги эвакуатора в Минске и по всей Беларуси. Работает круглосуточно,
-                    прибытие от 15 минут. Ознакомьтесь с полным списком ниже."
+                subtitle="Мы предоставляем услуги эвакуатора в Минске и по всей Беларуси. Работает круглосуточно, прибытие от 15 минут. Ознакомьтесь с полным списком ниже."
             />
-            <div className="max-w-5xl mx-auto p-4">
-                <h2 className="text-2xl font-bold text-center mb-4">Выберите регион</h2>
-                <div className="w-full">
+            <div className="max-w-7xl mx-auto px-4">
+                <div className="relative w-full max-w-6xl mx-auto">
+                    {/*<h2 className="text-2xl font-bold text-center mb-6">Выберите регион</h2>*/}
                     <ByMap
                         className="w-full h-auto [&>path]:cursor-pointer [&>path]:transition-colors"
                         onClick={(e) => {
@@ -27,10 +26,10 @@ export default function Regions() {
                             if (id) handleClick(id);
                         }}
                         onMouseOver={(e) => {
-                            e.target.style.fill = "#f97316";
+                            if (e.target.tagName === "path") e.target.style.fill = "#f97316";
                         }}
                         onMouseOut={(e) => {
-                            e.target.style.fill = "#ccc";
+                            if (e.target.tagName === "path") e.target.style.fill = "#6f9c76";
                         }}
                     />
                 </div>
