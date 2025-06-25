@@ -1,8 +1,8 @@
 # public/admin/config.yml
 backend:
-  name: local
+  name: test-repo
 
-media_folder: "uploads"
+media_folder: "public/uploads"
 public_folder: "/uploads"
 
 collections:
