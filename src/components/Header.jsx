@@ -95,16 +95,13 @@ export default function Header() {
                     </button>
                     {dropdown.services && (
                         <div className="ml-4 space-y-1">
-                            <Link to="/services/evacuation" className="block whitespace-nowrap">Легковые
-                                автомобили</Link>
-                            <Link to="/services/evacuation" className="block whitespace-nowrap">Микроавтобусы</Link>
-                            <Link to="/services/evacuation" className="block whitespace-nowrap">Внедорожники</Link>
-                            <Link to="/services/evacuation" className="block whitespace-nowrap">Спецтехника</Link>
-                            <Link to="/services/evacuation" className="block whitespace-nowrap">Мотоциклы</Link>
-                            <Link to="/services/repair" className="block whitespace-nowrap">Автобусы</Link>
-                            <Link to="/services/transport" className="block whitespace-nowrap">Фуры</Link>
-                            <Link to="/services/transport" className="block whitespace-nowrap">Грузовой</Link>
-                            <Link to="/services/transport" className="block whitespace-nowrap">С манипулятором</Link>
+                            {services.map((item) => (
+                                <Link key={item.slug} to={`/services/${item.slug}`}
+                                      className="block whitespace-nowrap"
+                                >
+                                    {item.menu_title}
+                                </Link>
+                            ))}
                         </div>
                     )}
 
