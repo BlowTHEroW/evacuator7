@@ -40,14 +40,14 @@ export default function Contacts() {
 
                     {/* Правая колонка — форма */}
                     <div className="bg-gray-50 p-6 rounded-xl shadow">
-                        <h3 className="text-xl font-semibold mb-4 text-center">Оставьте заявку</h3>
+                        <p className="text-xl font-semibold mb-4 text-center">Оставьте заявку</p>
                         <Request />
                     </div>
                 </div>
 
                 {/* Карта */}
                 <div className="w-full px-4 md:px-12 pb-12">
-                    <h3 className="text-2xl font-semibold mb-4">Мы на карте</h3>
+                    <p className="text-2xl font-semibold mb-4">Мы на карте</p>
                     <div className="overflow-hidden rounded-xl shadow-lg w-full h-[400px]">
                         <iframe
                             src="https://yandex.ru/map-widget/v1/?lang=ru_RU&amp;scroll=true&amp;source=constructor-api&amp;um=constructor%3A054339ba6fcbac47687f5f3919d388ba3d1e34e83d152862beadcd10ab8ab8f2"

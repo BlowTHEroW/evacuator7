@@ -98,7 +98,7 @@ export default function Info() {
               subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
           />
           <div className="max-w-7xl mx-auto px-4 py-12">
-              <h1 className="text-3xl font-bold mb-8 text-center">Полезная информация</h1>
+              <h2 className="text-3xl font-bold mb-8 text-center">Полезная информация</h2>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                   {infoItems.map((item, i) => (
                       <motion.a
@@ -115,7 +115,7 @@ export default function Info() {
                               className="w-full h-40 object-cover"
                           />
                           <div className="p-4 flex-1 flex flex-col justify-between">
-                              <h2 className="font-semibold text-base mb-2">{item.title}</h2>
+                              <p className="font-semibold text-base mb-2">{item.title}</p>
                               <div className="text-sm text-gray-500 mt-auto">
                                   <span className="block">Автор: {item.author}</span>
                                   <span>{item.subtitle}</span>

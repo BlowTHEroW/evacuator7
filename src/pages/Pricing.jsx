@@ -24,7 +24,7 @@ export default function Pricing() {
                         </p>
                     </div>
                     <div className="bg-gray-50 p-6 rounded-xl shadow">
-                        <h3 className="text-xl font-semibold mb-4 text-center">Калькулятор</h3>
+                        <p className="text-xl font-semibold mb-4 text-center">Калькулятор</p>
                         <PricingCalculator />
                     </div>
                 </div>
@@ -80,7 +80,7 @@ export default function Pricing() {
                             price: "договорная"
                         }].map((item, i) => (
                             <div key={i} className="bg-white rounded-lg shadow p-6 text-center">
-                                <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                                <p className="text-lg font-bold mb-2">{item.title}</p>
                                 <p className="text-orange-500 text-xl font-semibold">{item.price}</p>
                             </div>
                         ))}
@@ -118,7 +118,7 @@ export default function Pricing() {
 
                 {/* Завершающий CTA */}
                 <section className="bg-yellow-100 py-12 px-6 text-center rounded-lg shadow mt-10">
-                    <h2 className="text-2xl font-bold mb-2">Остались вопросы?</h2>
+                    <p className="text-2xl font-bold mb-2">Остались вопросы?</p>
                     <p className="mb-4">Позвоните нам или оставьте заявку через форму обратной связи</p>
                     <a href="tel:+375291184848">
                         <Button className="bg-orange-500 text-white px-6 py-3 text-lg rounded-full font-semibold">

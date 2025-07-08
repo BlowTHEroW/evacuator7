@@ -37,7 +37,7 @@ export default function Home() {
                             <Card>
                                 <CardContent className="p-6 flex flex-col items-start">
                                     {item.icon}
-                                    <h2 className="text-xl font-semibold">{item.title}</h2>
+                                    <p className="text-xl font-semibold">{item.title}</p>
                                     <p className="text-sm text-gray-600">{item.desc}</p>
                                 </CardContent>
                             </Card>
@@ -92,7 +92,7 @@ export default function Home() {
                 </motion.section>
 
                 <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.6 }} className="py-10 bg-white text-center">
-                    <h2 className="text-2xl font-semibold mb-4">Оставьте заявку</h2>
+                    <p className="text-2xl font-semibold mb-4">Оставьте заявку</p>
                     <Request />
                 </motion.section>
 

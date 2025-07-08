@@ -33,7 +33,7 @@ export default function Services() {
                         >
                             <div className="flex items-center gap-4 mb-4">
                                 {item.icon && <item.icon className="w-6 h-6 text-orange-500" />}
-                                <h3 className="text-lg font-semibold">{item.menu_title}</h3>
+                                <p className="text-lg font-semibold">{item.menu_title}</p>
                             </div>
                             <Link key={item.slug} to={`/services/${item.slug}`} className="text-orange-500 hover:underline">
                                 Подробнее →
