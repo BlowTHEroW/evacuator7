@@ -9,6 +9,7 @@ import {
     MoveUpRight,
     Loader2
 } from "lucide-react";
+import services from "./services";
 
 export default [
     {
@@ -109,3 +110,21 @@ export default [
         content: `<p>...</p>`
     }
 ];
+export const breadcrumbLabels = {
+    services: "Услуги",
+    info: "Информация",
+    pricing: "Стоимость",
+    contacts: "Контакты",
+    regions: "Регионы",
+
+    // Регионы — можно оставить статично
+    minsk: "Минский район",
+    brest: "Брест и область",
+    gomel: "Гомель и область",
+    vitebsk: "Витебск и область",
+    grodno: "Гродно и область",
+    mogilev: "Могилев и область",
+};
+services.forEach((item) => {
+    breadcrumbLabels[item.slug] = item.menu_title;
+});
