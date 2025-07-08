@@ -2,6 +2,7 @@ import PageHeader from "@/components/PageHeader";
 import React from "react";
 import ByMap from '@/components/ByMap';  // SVG как компонент
 import { useNavigate } from "react-router-dom";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function Regions() {
     const navigate = useNavigate();
@@ -16,6 +17,7 @@ export default function Regions() {
                 title="Регионы"
                 subtitle="Мы предоставляем услуги эвакуатора в Минске и по всей Беларуси. Работает круглосуточно, прибытие от 15 минут. Ознакомьтесь с полным списком ниже."
             />
+            <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-7xl mx-auto px-4">
                 <div className="relative w-full max-w-6xl mx-auto">
                     {/*<h2 className="text-2xl font-bold text-center mb-6">Выберите регион</h2>*/}

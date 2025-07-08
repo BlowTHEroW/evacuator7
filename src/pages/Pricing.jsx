@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import {motion} from "framer-motion";
 import {Phone} from "lucide-react";
 import PageHeader from "@/components/PageHeader";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function Pricing() {
     return (
@@ -12,6 +13,7 @@ export default function Pricing() {
                 title="Эвакуатор в Минске и Беларуси — цены."
                 subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
             />
+            <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-7xl mx-auto px-4">
                 <div className="w-full py-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
                     <div className="space-y-4">

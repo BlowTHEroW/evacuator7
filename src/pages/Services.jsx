@@ -12,6 +12,7 @@ import { Car,
     Loader2 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import services from "@/data/services";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function Services() {
     return (
@@ -21,6 +22,7 @@ export default function Services() {
                 subtitle="Мы предоставляем услуги эвакуатора в Минске и по всей Беларуси. Работает круглосуточно,
                     прибытие от 15 минут. Ознакомьтесь с полным списком ниже."
             />
+            <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-7xl mx-auto px-4 py-12">
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {services.map((item, i) => (

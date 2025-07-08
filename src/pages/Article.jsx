@@ -2,6 +2,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import PageHeader from "@/components/PageHeader";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const articles = {
     "evacuator-app-vs-browser": {
@@ -49,6 +50,7 @@ export default function ArticlePage() {
                 title={article.title}
                 subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
             />
+            <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-3xl mx-auto px-4 py-12">
                 <motion.img
                     src={article.image}

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Phone, Instagram  } from "lucide-react";
 import Request from "@/components/Request";
 import PageHeader from "@/components/PageHeader";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function Contacts() {
     return (
@@ -14,6 +15,7 @@ export default function Contacts() {
                 subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
             />
             <div className="max-w-7xl mx-auto px-4">
+                <Breadcrumbs />
                 {/* Контент: 2 колонки */}
                 <div className="w-full px-4 md:px-12 py-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
                     {/* Левая колонка — контакты */}

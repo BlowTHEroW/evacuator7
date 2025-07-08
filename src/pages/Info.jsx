@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import React from "react";
 import { motion } from "framer-motion";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const infoItems = [
     {
@@ -97,6 +98,7 @@ export default function Info() {
               title="Эвакуатор в Минске от 60 руб."
               subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
           />
+          <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
           <div className="max-w-7xl mx-auto px-4 py-12">
               <h2 className="text-3xl font-bold mb-8 text-center">Полезная информация</h2>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
