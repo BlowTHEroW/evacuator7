@@ -18,9 +18,8 @@ export default function Services() {
     return (
         <div className="min-h-screen bg-white text-gray-900 w-full">
             <PageHeader
-                title="Услуги эвакуатора"
-                subtitle="Мы предоставляем услуги эвакуатора в Минске и по всей Беларуси. Работает круглосуточно,
-                    прибытие от 15 минут. Ознакомьтесь с полным списком ниже."
+                title="Услуги эвакуатора по всей Беларуси"
+                subtitle="Профессиональные услуги эвакуатора 24/7: срочный выезд, фиксированные цены, безопасная перевозка автомобилей любой сложности!"
             />
             <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-7xl mx-auto px-4 py-12">

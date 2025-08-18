@@ -5,13 +5,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PhoneCall, Clock, MapPin, Truck, MessageCircle, Coins, Phone } from "lucide-react";
 import Request from "@/components/Request";
 import PageHeader from "@/components/PageHeader";
+import Seo from "@/components/Seo";
+import { seoConfig } from "@/data/seoConfig";
 
 export default function Home() {
     return (
         <div className="min-h-screen bg-white text-gray-900">
             <PageHeader
-                title="Эвакуатор в Минске от 60 руб."
-                subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
+                title="Эвакуатор в Минске круглосуточно"
+                subtitle="Вызов эвакуатора в Минске — быстро, недорого, 24/7! Прибудем за 15 минут, любые автомобили, фиксированные цены — звоните прямо сейчас!"
             />
 
             <div className="max-w-7xl mx-auto px-4">

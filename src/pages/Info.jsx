@@ -9,8 +9,8 @@ export default function Info() {
   return (
       <div className="min-h-screen bg-white text-gray-900">
           <PageHeader
-              title="Эвакуатор в Минске от 60 руб."
-              subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
+              title="Все об эвакуаторах: вызов, цены, советы"
+              subtitle="Актуальная информация о вызове эвакуатора и стоимости услуг. Полезные рекомендации для автовладельцев."
           />
           <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
           <div className="max-w-7xl mx-auto px-4 py-12">

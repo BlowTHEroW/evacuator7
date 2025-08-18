@@ -14,8 +14,8 @@ export default function Regions() {
     return (
         <div className="min-h-screen bg-white text-gray-900 w-full">
             <PageHeader
-                title="Регионы"
-                subtitle="Мы предоставляем услуги эвакуатора в Минске и по всей Беларуси. Работает круглосуточно, прибытие от 15 минут. Ознакомьтесь с полным списком ниже."
+                title="Эвакуатор по всей Беларуси 24/7"
+                subtitle="Круглосуточная служба по всей Беларуси: Минск, Гомель, Брест, Витебск, Гродно, Могилёв и другие города, фиксированные цены."
             />
             <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-7xl mx-auto px-4">

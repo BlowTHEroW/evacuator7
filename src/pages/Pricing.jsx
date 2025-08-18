@@ -10,8 +10,8 @@ export default function Pricing() {
     return (
         <div className="min-h-screen bg-white text-gray-900 w-full">
             <PageHeader
-                title="Эвакуатор в Минске и Беларуси — цены."
-                subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
+                title="Эвакуатор цена – рассчитать стоимость онлайн"
+                subtitle="Закажите эвакуатор в Минске по выгодной цене – быстро, надёжно и круглосуточно! Без скрытых платежей!"
             />
             <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-7xl mx-auto px-4">

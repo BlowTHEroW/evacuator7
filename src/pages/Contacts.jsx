@@ -11,8 +11,8 @@ export default function Contacts() {
         <div className="min-h-screen bg-white text-gray-900">
             {/* Вступительный блок */}
             <PageHeader
-                title="Эвакуатор в Минске от 60 руб."
-                subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
+                title="Срочный вызов эвакуатора – контакты службы 24/7"
+                subtitle="Телефон, адрес и онлайн-заявка для вызова эвакуатора. Работаем 24/7 по Минску и Беларуси."
             />
             <div className="max-w-7xl mx-auto px-4">
                 <Breadcrumbs />
