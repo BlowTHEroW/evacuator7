@@ -10,6 +10,7 @@ import Pricing from "./pages/Pricing";
 import Contacts from "./pages/Contacts";
 import Article from "@/pages/Article";
 import Seo from "@/components/Seo";
+import Service from "@/pages/Service";
 import { seoConfig } from "@/data/seoConfig";
 import services from "@/data/services";
 
@@ -49,6 +50,7 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/services" element={<Services />} />
+                    <Route path="/services/:slug" element={<Service/>} />
                     <Route path="/info" element={<Info />} />
                     <Route path="/regions" element={<Regions />} />
                     <Route path="/pricing" element={<Pricing />} />
