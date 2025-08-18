@@ -17,6 +17,12 @@ export default function Home() {
             />
 
             <div className="max-w-7xl mx-auto px-4">
+                <div className="max-w-5xl mx-auto px-4 mt-6 text-center">
+                    <p className="text-lg text-gray-700 leading-relaxed">
+                        Когда вам срочно нужен эвакуатор в Минске, важно выбрать надёжного исполнителя с прозрачными условиями.
+                        Мы предлагаем не просто буксировку, а полный комплекс услуг с гарантией безопасности вашего автомобиля.
+                    </p>
+                </div>
                 <section className="py-10 grid gap-6 sm:grid-cols-2">
                     {[{
                         icon: <Truck className="w-6 h-6 text-orange-500 mb-2" />,
@@ -46,9 +52,23 @@ export default function Home() {
                         </motion.div>
                     ))}
                 </section>
+                <div className="max-w-5xl mx-auto px-4 mt-6 text-center">
+                    <p className="text-lg text-gray-700 leading-relaxed">
+                        С нами ваш автомобиль в надёжных руках! Мы ценим время клиентов и делаем всё, чтобы эвакуация прошла максимально быстро и без лишних хлопот. Наши опытные водители аккуратно и безопасно доставят ваш автомобиль в нужное место, а современная спецтехника позволяет работать даже в сложных дорожных условиях.
+                    </p>
+                </div>
 
                 <section className="py-12 bg-white">
                     <h2 className="text-2xl font-bold text-center mb-8">Популярные услуги</h2>
+
+                    <div className="max-w-5xl mx-auto px-4 mt-6 mb-8 text-center">
+                        <p className="text-lg text-gray-700 leading-relaxed">
+                            В любой ситуации на дороге мы готовы помочь! Наш эвакуатор в Минске оказывает полный
+                            комплекс услуг по транспортировке автомобилей 24 часа в сутки. Мы работаем с любыми видами
+                            транспортных средств и оперативно решаем даже самые сложные задачи.
+                            </p>
+                    </div>
+
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                         {[{
                             title: "Эвакуация легкового авто",
@@ -87,9 +107,15 @@ export default function Home() {
                     </div>
                 </section>
 
+                <div className="max-w-5xl mx-auto px-4 mb-8 text-center">
+                    <p className="text-lg text-gray-700 leading-relaxed">
+                        Не нашли нужную услугу? Звоните – наш диспетчер подберёт оптимальное решение для вашего случая! Мы располагаем современным парком спецтехники и готовы помочь в любой ситуации на дорогах. Наша команда работает круглосуточно, гарантируя оперативность и надёжность.
+                    </p>
+                </div>
+
                 <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.6 }} className="bg-gray-100 py-10 text-center">
                     <h2 className="text-2xl font-semibold mb-4">Стоимость эвакуации</h2>
-                    <p className="text-gray-700 mb-2">Цена зависит от расстояния, типа авто и условий. От 60 руб.</p>
+                    <p className="text-gray-700 mb-2">Цена зависит от расстояния, типа авто и сложности погрузки. Минимальная стоимость – от 100 руб. Уточнить детали можно нажав на кнопку ниже ↓</p>
                     <Button className="bg-orange-500 text-white px-6 py-2 rounded-full">Узнать больше</Button>
                 </motion.section>
 

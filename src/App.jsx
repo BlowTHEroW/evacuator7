@@ -35,8 +35,8 @@ export default function App() {
         const service = services.find((s) => s.slug === slug);
         if (service) {
             seo = {
-                title: service.title,
-                description: service.preview,
+                title: service.metaTitle || service.title,
+                description: service.metaDescription || service.preview,
             };
         }
     }

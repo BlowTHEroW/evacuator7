@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, useLocation  } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import serviceData from "@/data/services"; // Создашь файл с данными
 import PageHeader from "@/components/PageHeader";
