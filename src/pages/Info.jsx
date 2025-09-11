@@ -14,7 +14,12 @@ export default function Info() {
           />
           <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
           <div className="max-w-7xl mx-auto px-4 py-12">
-              <h2 className="text-3xl font-bold mb-8 text-center">Полезная информация</h2>
+              <h2 className="text-3xl font-bold mb-8 text-center">Полезные статьи об эвакуации транспорта</h2>
+              <div className="max-w-5xl mx-auto px-4 mb-6 text-center">
+                  <p className="text-lg text-gray-700 leading-relaxed">
+                      В нашем блоге — только проверенная информация: мы делимся практическими рекомендациями, разбираем сложные случаи и рассказываем, как сделать эвакуацию вашего авто быстрой и безопасной.
+                  </p>
+              </div>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                   {infoItems.map((item, i) => (
                       <motion.a

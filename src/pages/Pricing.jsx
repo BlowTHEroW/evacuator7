@@ -17,12 +17,18 @@ export default function Pricing() {
             <div className="max-w-7xl mx-auto px-4">
                 <div className="w-full py-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
                     <div className="space-y-4">
-                        <h2 className="text-2xl font-semibold">Как работает калькулятор</h2>
+                        <h2 className="text-2xl font-semibold">Калькулятор стоимости эвакуатора</h2>
                         <p className="text-gray-700">
-                            Просто выберите тип транспорта, введите расстояние и выберите тип эвакуатора. Система сразу покажет примерную стоимость.
+                            Наш онлайн-калькулятор поможет быстро рассчитать примерную стоимость услуг эвакуатора. Просто укажите:
+                            <ul className="mt-2 mb-2 list-disc">
+                                <li>Тип транспорта</li>
+                                <li>Расстояние</li>
+                                <li>Тип эвакуатора</li>
+                            </ul>
+                            После заполнения данных вы получите ориентировочную цену. Окончательную стоимость подтвердит оператор после уточнения деталей.
                         </p>
                         <p className="text-gray-500 text-sm">
-                            Итоговая цена может зависеть от условий погрузки, времени суток, погодных условий и удалённости региона.
+                            💡Итоговая цена может зависеть от условий погрузки, времени суток, погодных условий и удалённости региона.
                         </p>
                     </div>
                     <div className="bg-gray-50 p-6 rounded-xl shadow">
@@ -34,6 +40,11 @@ export default function Pricing() {
                 {/* Примерные тарифы */}
                 <section className="py-12">
                     <h2 className="text-2xl font-bold mb-6 text-center">Типовые тарифы</h2>
+                    <div className="max-w-5xl mx-auto px-4 mb-6 text-center">
+                        <p className="text-lg text-gray-700 leading-relaxed">
+                            Стоимость услуг эвакуатора рассчитывается индивидуально в зависимости от типа транспортного средства, расстояния и типа эвакуатора. Ниже представлены базовые тарифы для ориентира.
+                        </p>
+                    </div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {[{
                             title: "Эвакуация мототехники",
@@ -87,41 +98,14 @@ export default function Pricing() {
                             </div>
                         ))}
                     </div>
-                </section>
-
-                {/* Преимущества и доверие */}
-                <section className="bg-orange-100 rounded-lg shadow px-6 py-12 mt-12 text-center">
-                    <p className="text-lg text-gray-800 max-w-3xl mx-auto">
-                        Обратившись в <strong>SPASMINSK</strong>, вы можете быть уверены в профессиональной эвакуации. Мы — команда водителей и диспетчеров с современным автопарком, GPS и быстрой связью.
-                    </p>
-                </section>
-
-                {/* Дополнительный блок с пояснениями */}
-                <section className="py-12">
-                    <div className="grid md:grid-cols-2 gap-10">
-                        <div className="space-y-4">
-                            <h2 className="text-2xl font-bold">Как вызвать эвакуатор в Минске и Беларуси</h2>
-                            <p>
-                                Уточняйте цену при заказе: она зависит от сложности погрузки, расстояния, типа авто и вида эвакуатора. Чтобы избежать недоразумений, лучше рассчитать стоимость заранее или проконсультироваться.
-                            </p>
-                            <p>
-                                Мы предлагаем оптимальное соотношение «цена – качество». Работая по всей Беларуси, мы обеспечиваем низкие цены благодаря локациям техники в разных районах.
-                            </p>
-                        </div>
-                        <div className="flex justify-center items-start">
-                            <img
-                                src="https://spasminsk.by/wp-content/uploads/2025/01/jevakuator-v-minske-i-belarusi-e1737964973366.jpg"
-                                alt="Эвакуатор в Минске и Беларуси"
-                                className="rounded-lg shadow w-full max-w-sm"
-                            />
-                        </div>
+                    <div className="max-w-5xl mx-auto px-4 mt-6 text-center">
+                        <p className="text-lg text-gray-700 leading-relaxed">
+                            Стоимость услуг эвакуатора рассчитывается индивидуально в зависимости от типа транспортного средства, расстояния и типа эвакуатора. Ниже представлены базовые тарифы для ориентира.
+                        </p>
                     </div>
                 </section>
-
                 {/* Завершающий CTA */}
-                <section className="bg-yellow-100 py-12 px-6 text-center rounded-lg shadow mt-10">
-                    <p className="text-2xl font-bold mb-2">Остались вопросы?</p>
-                    <p className="mb-4">Позвоните нам или оставьте заявку через форму обратной связи</p>
+                <section className=" py-12 px-6 text-center rounded-lg shadow">
                     <a href="tel:+375291184848">
                         <Button className="bg-orange-500 text-white px-6 py-3 text-lg rounded-full font-semibold">
                             Заказать эвакуатор
