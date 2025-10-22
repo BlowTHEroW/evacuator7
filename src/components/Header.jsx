@@ -67,6 +67,8 @@ export default function Header() {
                         </div>
                     </div>
 
+                    <Link to="/rus"
+                          className="text-sm font-medium text-gray-700 hover:text-orange-500">Эвакуатор РФ-РБ</Link>
                     <Link to="/pricing"
                           className="text-sm font-medium text-gray-700 hover:text-orange-500">Стоимость</Link>
                     <Link to="/contacts"
