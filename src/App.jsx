@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Services from "./pages/Services";
 import Info from "./pages/Info";
 import Regions from "./pages/Regions";
+import Rus from "./pages/Rus";
 import Pricing from "./pages/Pricing";
 import Contacts from "./pages/Contacts";
 import Article from "@/pages/Article";
@@ -28,6 +29,7 @@ export default function App() {
     else if (path.startsWith("/regions")) seo = seoConfig.regions;
     else if (path.startsWith("/contacts")) seo = seoConfig.contacts;
     else if (path.startsWith("/info")) seo = seoConfig.info;
+    else if (path.startsWith("/rossiya-belarus")) seo = seoConfig.rus;
 
     // Для конкретных услуг
     if (path.startsWith("/services/")) {
@@ -54,6 +56,7 @@ export default function App() {
                     <Route path="/info" element={<Info />} />
                     <Route path="/regions" element={<Regions />} />
                     <Route path="/pricing" element={<Pricing />} />
+                    <Route path="/rossiya-belarus" element={<Rus />} />
                     <Route path="/contacts" element={<Contacts />} />
                     <Route path="/info/:slug" element={<Article />} />
                 </Routes>
