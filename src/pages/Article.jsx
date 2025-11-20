@@ -9,7 +9,7 @@ const articles = {
         title: "Эвакуатор из браузера или приложения: что выбрать?",
         image: "/images/info.png",
         readTime: "3 мин. чтения",
-        author: "SpasMinsk",
+        author: "Evacuator7",
         content: (
             <>
                 <p>

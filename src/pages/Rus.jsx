@@ -44,7 +44,7 @@ export default function Rus() {
                     </ul>
 
                     <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-3">
-                        Преимущества перевозки с <span className="text-orange-500">SpasMinsk</span>
+                        Преимущества перевозки с <span className="text-orange-500">Evacuator7</span>
                     </h2>
                     <ul className="list-disc pl-6 space-y-2">
                         <li>

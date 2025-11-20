@@ -25,16 +25,16 @@ export default function Contacts() {
                             <p><strong>ИП Журавский С.В.</strong></p>
                             <p><strong>Адрес:</strong><br /> Республика Беларусь, г. Минск, улица Могилевская, д.4</p>
                             <p><strong>Телефон:</strong><br /> <a href="tel:+375291184848" className="text-orange-600 font-medium hover:underline">+375 (29) 118-48-48</a></p>
-                            <p><strong>E-mail:</strong><br /> <a href="mailto:spasminsk@yandex.by" className="text-orange-600 font-medium hover:underline">spasminsk@yandex.by</a></p>
+                            <p><strong>E-mail:</strong><br /> <a href="mailto:Evacuator7@yandex.by" className="text-orange-600 font-medium hover:underline">Evacuator7@yandex.by</a></p>
                             <p><strong>Instagram:</strong><br />
                                 <a
-                                    href="https://instagram.com/spasminsk"
+                                    href="https://instagram.com/Evacuator7"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-orange-600 font-medium hover:underline flex items-center gap-1"
                                 >
                                     <Instagram className="w-5 h-5 text-orange-600" />
-                                    @spasminsk
+                                    @Evacuator7
                                 </a>
                             </p>
                         </div>

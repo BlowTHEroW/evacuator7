@@ -14,7 +14,7 @@ export default function Header() {
         <header className="sticky top-0 bg-white shadow z-10">
             <div className="p-4 flex justify-between items-center max-w-7xl mx-auto">
                 <a href={'/'}>
-                    <img src="/logo.png" alt="SpasMinsk Logo" className="h-10"/></a>
+                    <img src="/logo.png" alt="Evacuator7 Logo" className="h-10"/></a>
 
                 <nav className="hidden md:flex items-center gap-4 relative">
                     <Link to="/" className="text-sm font-medium text-gray-700 hover:text-orange-500">Главная</Link>
@@ -56,13 +56,13 @@ export default function Header() {
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Брест и область</Link>
                             <Link to="/regions/gomel"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Гомель и область</Link>
-                            <Link to="/regions/gomel"
+                            <Link to="/regions/vitebsk"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Витебск и область</Link>
-                            <Link to="/regions/gomel"
+                            <Link to="/regions/grodno"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Гродно и область</Link>
-                            <Link to="/regions/gomel"
+                            <Link to="/regions/mogilev"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Могилев и область</Link>
-                            <Link to="/regions/gomel"
+                            <Link to="/regions/minobl"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Минская область</Link>
                         </div>
                     </div>
@@ -118,10 +118,10 @@ export default function Header() {
                             <Link to="/regions/minsk" className="block whitespace-nowrap">Минский район</Link>
                             <Link to="/regions/brest" className="block whitespace-nowrap">Брест и область</Link>
                             <Link to="/regions/gomel" className="block whitespace-nowrap">Гомель и область</Link>
-                            <Link to="/regions/gomel" className="block whitespace-nowrap">Витебск и область</Link>
-                            <Link to="/regions/gomel" className="block whitespace-nowrap">Гродно и область</Link>
-                            <Link to="/regions/gomel" className="block whitespace-nowrap">Могилев и область</Link>
-                            <Link to="/regions/gomel" className="block whitespace-nowrap">Минская область</Link>
+                            <Link to="/regions/vitebsk" className="block whitespace-nowrap">Витебск и область</Link>
+                            <Link to="/regions/grodon" className="block whitespace-nowrap">Гродно и область</Link>
+                            <Link to="/regions/mogilev" className="block whitespace-nowrap">Могилев и область</Link>
+                            <Link to="/regions/minobl" className="block whitespace-nowrap">Минская область</Link>
                         </div>
                     )}
 
