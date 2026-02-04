@@ -65,15 +65,15 @@ export default function App() {
             <main>
                 <Routes>
                     <Route path="/" element={<Home />} />
-                    <Route path="/services" element={<Services />} />
-                    <Route path="/services/:slug" element={<Service/>} />
+                    <Route path="/uslugi" element={<Services />} />
+                    <Route path="/uslugi/:slug" element={<Service/>} />
                     <Route path="/info" element={<Info />} />
-                    <Route path="/regions" element={<Regions />} />
-                    <Route path="/pricing" element={<Pricing />} />
+                    <Route path="/regiony" element={<Regions />} />
+                    <Route path="/ceny" element={<Pricing />} />
                     <Route path="/rossiya-belarus" element={<Rus />} />
                     <Route path="/contacts" element={<Contacts />} />
                     <Route path="/info/:slug" element={<Article />} />
-                    <Route path="/regions/:slug" element={<Region />} />
+                    <Route path="/regiony/:slug" element={<Region />} />
                 </Routes>
             </main>
 

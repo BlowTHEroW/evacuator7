@@ -20,7 +20,7 @@ export default function Header() {
                     <Link to="/" className="text-sm font-medium text-gray-700 hover:text-orange-500">Главная</Link>
 
                     <div className="relative group">
-                        <button onClick={() => navigate("/services")}  className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1 ">
+                        <button onClick={() => navigate("/uslugi")}  className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1 ">
                             Услуги эвакуатора <ChevronDown className="ml-1 w-4 h-4" />
                         </button>
                         <div
@@ -29,7 +29,7 @@ export default function Header() {
                                        transition-opacity duration-200
                                        bg-white border rounded shadow-md z-50 w-max">
                             {services.map((item) => (
-                                <Link key={item.slug} to={`/services/${item.slug}`}
+                                <Link key={item.slug} to={`${item.url}`}
                                     className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap"
                                 >
                                     {item.menu_title}
@@ -42,7 +42,7 @@ export default function Header() {
                           className="text-sm font-medium text-gray-700 hover:text-orange-500">Информация</Link>
 
                     <div className="relative group">
-                        <button onClick={() => navigate("/regions")} className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1">
+                        <button onClick={() => navigate("/regiony")} className="flex items-center text-sm font-medium text-gray-700 hover:text-orange-500 py-2 px-1">
                             Регионы <ChevronDown className="ml-1 w-4 h-4" />
                         </button>
                         <div
@@ -50,26 +50,26 @@ export default function Header() {
                                        invisible opacity-0 group-hover:visible group-hover:opacity-100
                                        transition-opacity duration-200
                                        bg-white border rounded shadow-md z-50 w-max">
-                            <Link to="/regions/minsk"
+                            <Link to="/regiony/minsk"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Минский район</Link>
-                            <Link to="/regions/brest"
+                            <Link to="/regiony/brest-i-oblast"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Брест и область</Link>
-                            <Link to="/regions/gomel"
+                            <Link to="/regiony/gomel-i-oblast"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Гомель и область</Link>
-                            <Link to="/regions/vitebsk"
+                            <Link to="/regiony/vitebsk-i-oblast"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Витебск и область</Link>
-                            <Link to="/regions/grodno"
+                            <Link to="/regiony/grodno-i-oblast"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Гродно и область</Link>
-                            <Link to="/regions/mogilev"
+                            <Link to="/regiony/mogilev-i-oblast"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Могилев и область</Link>
-                            <Link to="/regions/minobl"
+                            <Link to="/regiony/minskaya-oblast"
                                   className="block px-4 py-2 text-sm hover:bg-gray-100 whitespace-nowrap">Минская область</Link>
                         </div>
                     </div>
 
                     <Link to="/rossiya-belarus"
                           className="text-sm font-medium text-gray-700 hover:text-orange-500">Эвакуатор РФ-РБ</Link>
-                    <Link to="/pricing"
+                    <Link to="/ceny"
                           className="text-sm font-medium text-gray-700 hover:text-orange-500">Стоимость</Link>
                     <Link to="/contacts"
                           className="text-sm font-medium text-gray-700 hover:text-orange-500">Контакты</Link>
@@ -98,7 +98,7 @@ export default function Header() {
                     {dropdown.services && (
                         <div className="ml-4 space-y-1">
                             {services.map((item) => (
-                                <Link key={item.slug} to={`/services/${item.slug}`}
+                                <Link key={item.slug} to={`${item.url}`}
                                       className="block whitespace-nowrap"
                                 >
                                     {item.menu_title}
@@ -115,18 +115,18 @@ export default function Header() {
                     </button>
                     {dropdown.regions && (
                         <div className="ml-4 space-y-1">
-                            <Link to="/regions/minsk" className="block whitespace-nowrap">Минский район</Link>
-                            <Link to="/regions/brest" className="block whitespace-nowrap">Брест и область</Link>
-                            <Link to="/regions/gomel" className="block whitespace-nowrap">Гомель и область</Link>
-                            <Link to="/regions/vitebsk" className="block whitespace-nowrap">Витебск и область</Link>
-                            <Link to="/regions/grodon" className="block whitespace-nowrap">Гродно и область</Link>
-                            <Link to="/regions/mogilev" className="block whitespace-nowrap">Могилев и область</Link>
-                            <Link to="/regions/minobl" className="block whitespace-nowrap">Минская область</Link>
+                            <Link to="/regiony/minsk" className="block whitespace-nowrap">Минский район</Link>
+                            <Link to="/regiony/brest-i-oblast" className="block whitespace-nowrap">Брест и область</Link>
+                            <Link to="/regiony/gomel-i-oblast" className="block whitespace-nowrap">Гомель и область</Link>
+                            <Link to="/regiony/vitebsk-i-oblast" className="block whitespace-nowrap">Витебск и область</Link>
+                            <Link to="/regiony/grodno-i-oblast" className="block whitespace-nowrap">Гродно и область</Link>
+                            <Link to="/regiony/mogilev-i-oblast" className="block whitespace-nowrap">Могилев и область</Link>
+                            <Link to="/regiony/minskaya-oblast" className="block whitespace-nowrap">Минская область</Link>
                         </div>
                     )}
 
                     <Link to="/rossiya-belarus" className="block">Эвакуатор РФ-РБ</Link>
-                    <Link to="/pricing" className="block">Стоимость</Link>
+                    <Link to="/ceny" className="block">Стоимость</Link>
                     <Link to="/contacts" className="block">Контакты</Link>
 
                     <Button

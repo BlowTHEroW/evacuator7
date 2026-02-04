@@ -9,7 +9,9 @@ export default function Service() {
     const [service, setService] = useState(null);
 
     useEffect(() => {
-        const found = serviceData.find((s) => s.slug === slug);
+        const found = serviceData.find(
+            (s) => s.slug === slug || s.url?.endsWith(`/${slug}/`)
+        );
         setService(found);
     }, [slug]);
 
@@ -23,7 +25,7 @@ export default function Service() {
             />
             <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
             <div className="max-w-3xl mx-auto px-4 py-12">
-                <img src={service.image} alt={service.title} className="w-full rounded-xl mb-6" />
+                {/*<img src={service.image} alt={service.title} className="w-full rounded-xl mb-6" />*/}
                 <div className="prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: service.content }} />
             </div>
         </div>

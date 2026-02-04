@@ -9,7 +9,7 @@ export default function Region() {
     const [region, setRegion] = useState(null);
 
     useEffect(() => {
-        const found = regions.find(r => r.slug === slug);
+        const found = regions.find(r => r.url.endsWith(slug));
         setRegion(found);
     }, [slug]);
 

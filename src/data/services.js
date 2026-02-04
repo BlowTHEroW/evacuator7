@@ -12,6 +12,7 @@ import {
 const services = [
     {
         slug: "evakuator-legkovoy",
+        url: "/uslugi/evakuaciya-avto/",
         menu_title: "Легковые автомобили",
         title: "Эвакуация легковых автомобилей в Минске и Беларуси",
         metaTitle: "Эвакуатор для авто — эвакуация машин и легковых автомобилей",
@@ -60,6 +61,7 @@ const services = [
     },
     {
         slug: "evakuator-mikroavtobus",
+        url: "/uslugi/evakuaciya-mikroavtobusa/",
         menu_title: "Микроавтобусы",
         title: "Эвакуация микроавтобусов",
         metaTitle:
@@ -96,6 +98,7 @@ const services = [
     },
     {
         slug: "evakuator-vnedorozhnik",
+        url: "/uslugi/evakuaciya-vnedorozhnika/",
         menu_title: "Внедорожники",
         title: "Эвакуация внедорожников",
         metaTitle: "Эвакуатор для внедорожников круглосуточно",
@@ -150,6 +153,7 @@ const services = [
     },
     {
         slug: "evakuator-spectehnika",
+        url: "/uslugi/evakuaciya-spectekhniki/",
         menu_title: "Спецтехника",
         title: "Эвакуация спецтехники",
         metaTitle: "Эвакуатор для спецтехники — Эвакуация спецтранспорта",
@@ -172,6 +176,7 @@ const services = [
     },
     {
         slug: "evakuator-moto",
+        url: "/uslugi/evakuaciya-motocikla/",
         menu_title: "Мотоциклы",
         title: "Эвакуация мотоциклов",
         metaTitle: "Эвакуатор мотоциклов | Мото-эвакуатор",
@@ -231,6 +236,7 @@ const services = [
     },
     {
         slug: "evakuator-avtobus",
+        url: "/uslugi/evakuaciya-avtobus/",
         menu_title: "Автобусы",
         title: "Эвакуация автобусов",
         metaTitle: "Эвакуация автобусов — Круглосуточно",
@@ -266,6 +272,7 @@ const services = [
     },
     {
         slug: "evakuator-fury",
+        url: "/uslugi/evakuaciya-fury/",
         menu_title: "Фуры",
         title: "Эвакуация фур",
         metaTitle: "Эвакуация фур | Крупногабаритный эвакуатор",
@@ -311,6 +318,7 @@ const services = [
     },
     {
         slug: "evakuator-gruzovoy",
+        url: "/uslugi/evakuaciya-gruzovoy/",
         menu_title: "Грузовой",
         title: "Эвакуация грузовых авто",
         metaTitle: "Эвакуатор грузовых автомобилей",
@@ -344,6 +352,7 @@ const services = [
     },
     {
         slug: "evakuator-manipulyator",
+        url: "/uslugi/evakuaciya-s-manipulyatorom/",
         menu_title: "С манипулятором",
         title: "Эвакуатор с манипулятором",
         metaTitle: "Эвакуатор с манипулятором — Быстрая погрузка",
@@ -403,19 +412,29 @@ const services = [
 ];
 
 export const breadcrumbLabels = {
-    services: "Услуги",
+    uslugi: "Услуги",
     info: "Информация",
     pricing: "Стоимость",
     contacts: "Контакты",
-    regions: "Регионы",
+    regiony: "Регионы",
     'rossiya-belarus': "Россия-Беларусь",
     minsk: "Минский район",
-    brest: "Брест и область",
-    gomel: "Гомель и область",
-    vitebsk: "Витебск и область",
-    grodno: "Гродно и область",
-    mogilev: "Могилев и область",
-    minobl: "Минская область",
+    "brest-i-oblast": "Брест и область",
+    "gomel-i-oblast": "Гомель и область",
+    "vitebsk-i-oblast": "Витебск и область",
+    "grodno-i-oblast": "Гродно и область",
+    "mogilev-i-oblast": "Могилев и область",
+    "minskaya-oblast": "Минская область",
+    // услуги
+    "evakuaciya-avto": "Легковые автомобили",
+    "evakuaciya-mikroavtobusa": "Микроавтобусы",
+    "evakuaciya-avtobus": "Автобусы",
+    "evakuaciya-vnedorozhnika": "Внедорожники",
+    "evakuaciya-spectekhniki": "Спецтехника",
+    "evakuaciya-motocikla": "Мотоциклы",
+    "evakuaciya-gruzovoy": "Грузовой",
+    "evakuaciya-s-manipulyatorom": "С манипулятором",
+
     'breakdown-on-highway': "Алгоритм действий при внезапной остановке",
     'electric-car-evacuation': "Особенности эвакуации электромобилей и гибридов",
     'winter-evacuation-tips':"Эвакуация зимой: как подготовиться и не замерзнуть",

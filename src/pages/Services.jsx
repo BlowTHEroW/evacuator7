@@ -36,7 +36,7 @@ export default function Services() {
                                 {item.icon && <item.icon className="w-6 h-6 text-orange-500" />}
                                 <p className="text-lg font-semibold">{item.menu_title}</p>
                             </div>
-                            <Link key={item.slug} to={`/services/${item.slug}`} className="text-orange-500 hover:underline">
+                            <Link key={item.slug} to={`${item.url}`} className="text-orange-500 hover:underline">
                                 Подробнее →
                             </Link>
                         </motion.div>
