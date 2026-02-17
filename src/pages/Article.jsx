@@ -30,7 +30,7 @@ const articles = {
             </>
         ),
     },
-    "breakdown-on-highway": {
+    "chto-delat-srazu-posle-polomki-na-trasse": {
         title: "Что делать сразу после поломки на трассе?",
         image: "/images/info.png",
         readTime: "4 мин. чтения",
@@ -62,7 +62,7 @@ const articles = {
             </>
         ),
     },
-    "electric-car-evacuation": {
+    "osobennosti-ehvakuacii-elektromobilej-i-gibridov": {
         title: "Особенности эвакуации электромобилей и гибридов",
         image: "/images/info.png",
         readTime: "4 мин. чтения",
@@ -88,7 +88,7 @@ const articles = {
             </>
         ),
     },
-    "required-documents-2026": {
+    "kakie-dokumenty-nuzhny-dlya-ehvakuacii-avto-v-2026-godu": {
         title: "Какие документы нужны для эвакуации авто в 2026 году?",
         image: "/images/info.png",
         readTime: "3 мин. чтения",
@@ -114,7 +114,7 @@ const articles = {
             </>
         ),
     },
-    "winter-evacuation-tips": {
+    "ehvakuaciya-zimoj-kak-podgotovitsya-i-ne-zamerznut": {
         title: "Эвакуация зимой: как подготовиться и не замерзнуть",
         image: "/images/info.png",
         readTime: "5 мин. чтения",
@@ -139,7 +139,7 @@ const articles = {
             </>
         ),
     },
-    "evacuation-cost-factors": {
+    "iz-chego-skladyvaetsya-stoimost-uslug-ehvakuatora": {
         title: "Из чего складывается стоимость услуг эвакуатора?",
         image: "/images/info.png",
         readTime: "4 мин. чтения",
@@ -164,7 +164,7 @@ const articles = {
             </>
         ),
     },
-    "underground-parking-evacuation": {
+    "ehvakuaciya-iz-podzemnykh-parkingov-v-chem-slozhnost": {
         title: "Эвакуация из подземных паркингов: в чем сложность?",
         image: "/images/info.png",
         readTime: "5 мин. чтения",
@@ -181,7 +181,7 @@ const articles = {
             </>
         ),
     },
-    "safety-and-insurance": {
+    "bezopasnost-avto-kak-proverit-nadezhnost-perevozchika": {
         title: "Безопасность авто: как проверить надежность перевозчика?",
         image: "/images/info.png",
         readTime: "3 мин. чтения",
@@ -205,7 +205,7 @@ const articles = {
             </>
         ),
     },
-    "tow-truck-types-guide": {
+    "vidy-ehvakuatorov-kakoj-nuzhen-imenno-vam": {
         title: "Виды эвакуаторов: какой нужен именно вам?",
         image: "/images/info.png",
         readTime: "4 мин. чтения",
