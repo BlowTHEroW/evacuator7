@@ -3,7 +3,7 @@ import { KeyRound } from "lucide-react";
 import { adminApi } from "@/lib/adminApi";
 
 export default function Login({ onLogin }) {
-  const [email, setEmail] = useState("admin@evacuator7.by");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -59,13 +59,6 @@ export default function Login({ onLogin }) {
               {loading ? "Вход..." : "Войти"}
             </button>
           </form>
-          <div className="mt-6 text-center">
-            <p className="text-xs text-gray-500">
-              Логин: <span className="font-mono">admin@evacuator7.by</span>
-              <br />
-              Пароль: <span className="font-mono">Admin@123</span>
-            </p>
-          </div>
         </div>
       </div>
     </div>

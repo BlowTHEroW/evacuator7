@@ -2,6 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # API → Node на localhost:3001 (нужен mod_proxy)
+  RewriteRule ^api/(.*)$ http://127.0.0.1:3001/api/$1 [P,L]
+  RewriteRule ^uploads/(.*)$ http://127.0.0.1:3001/uploads/$1 [P,L]
+
   # Старые URL из sitemap → актуальные
   RewriteRule ^uslugi/evakuaciya-gruzovika/?$ /uslugi/evakuaciya-gruzovoy [R=301,L]
   RewriteRule ^uslugi/evakuaciya-fur/?$ /uslugi/evakuaciya-fury [R=301,L]
