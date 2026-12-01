@@ -30,6 +30,7 @@ export async function initializeDatabase() {
       pricing: [],
       articles: [],
       requests: [],
+      pages: {},
       settings: {
         siteTitle: "Эвакуатор Минск 24/7",
         siteDescription: "Вызов эвакуатора в Минске — быстро, недорого, 24/7",

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Edit2, Upload } from "lucide-react";
 import { adminApi, mediaUrl } from "@/lib/adminApi";
+import HtmlEditor from "@/components/admin/HtmlEditor";
 
 function ImageField({ field, value, onChange, getToken, onError }) {
   const [uploading, setUploading] = useState(false);
@@ -168,6 +169,14 @@ export default function ResourceCrud({
                   onChange={(next) =>
                     setFormData({ ...formData, [field.name]: next })
                   }
+                />
+              ) : field.type === "html" ? (
+                <HtmlEditor
+                  value={formData[field.name] || ""}
+                  onChange={(html) =>
+                    setFormData({ ...formData, [field.name]: html })
+                  }
+                  minHeight={field.minHeight || 260}
                 />
               ) : field.type === "textarea" ? (
                 <textarea

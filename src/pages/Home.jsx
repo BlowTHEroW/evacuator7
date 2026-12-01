@@ -108,6 +108,27 @@ export default function Home() {
                     </div>
                 </section>
 
+                <section className="py-12">
+                    <h2 className="text-2xl font-bold text-center mb-8">Наша техника в работе</h2>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                        {Array.from({ length: 10 }, (_, i) => {
+                            const n = String(i + 1).padStart(2, "0");
+                            return (
+                                <motion.img
+                                    key={n}
+                                    src={`/images/fleet/fleet-${n}.jpg`}
+                                    alt={`Эвакуатор Evacuator7 — фото ${i + 1}`}
+                                    className="w-full h-36 md:h-44 object-cover rounded-lg"
+                                    loading="lazy"
+                                    initial={{ opacity: 0, scale: 0.96 }}
+                                    whileInView={{ opacity: 1, scale: 1 }}
+                                    transition={{ duration: 0.35, delay: i * 0.04 }}
+                                />
+                            );
+                        })}
+                    </div>
+                </section>
+
                 <div className="max-w-5xl mx-auto px-4 mb-8 text-center">
                     <p className="text-lg text-gray-700 leading-relaxed">
                         Не нашли нужную услугу? Звоните – наш диспетчер подберёт оптимальное решение для вашего случая! Мы располагаем современным парком спецтехники и готовы помочь в любой ситуации на дорогах. Наша команда работает круглосуточно, гарантируя оперативность и надёжность.

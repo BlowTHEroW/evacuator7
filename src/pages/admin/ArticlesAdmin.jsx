@@ -11,7 +11,7 @@ export default function ArticlesAdmin({ getToken }) {
         slug: "",
         subtitle: "",
         author: "Evacuator7",
-        image: "/images/info.png",
+        image: "/images/info.jpg",
         metaTitle: "",
         metaDescription: "",
         content: "",
@@ -29,7 +29,7 @@ export default function ArticlesAdmin({ getToken }) {
         { name: "image", label: "Обложка", type: "image" },
         { name: "metaTitle", label: "SEO Title" },
         { name: "metaDescription", label: "SEO Description", type: "textarea", rows: 2 },
-        { name: "content", label: "Контент (HTML)", type: "textarea", rows: 8, mono: true },
+        { name: "content", label: "Контент", type: "html", minHeight: 320 },
       ]}
       columns={[
         {

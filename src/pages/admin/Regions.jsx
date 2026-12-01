@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Plus, Trash2, Edit2, MapPin } from "lucide-react";
 import { adminApi } from "@/lib/adminApi";
+import HtmlEditor from "@/components/admin/HtmlEditor";
 
 export default function RegionsPage({ getToken }) {
   const [regions, setRegions] = useState([]);
@@ -116,13 +117,14 @@ export default function RegionsPage({ getToken }) {
             value={formData.metaDescription || ""}
             onChange={(e) => setFormData({ ...formData, metaDescription: e.target.value })}
           />
-          <textarea
-            className="w-full px-3 py-2 border rounded font-mono text-sm"
-            placeholder="Контент HTML"
-            rows="6"
-            value={formData.content || ""}
-            onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-          />
+          <div>
+            <label className="block text-sm font-medium mb-1">Контент</label>
+            <HtmlEditor
+              value={formData.content || ""}
+              onChange={(html) => setFormData({ ...formData, content: html })}
+              minHeight={260}
+            />
+          </div>
           <div className="flex gap-3">
             <button type="submit" disabled={saving} className="px-6 py-2 bg-orange-500 text-white rounded-lg disabled:opacity-60">
               {saving ? "Сохранение..." : "Сохранить"}

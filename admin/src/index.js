@@ -15,6 +15,7 @@ import {
   pricing,
   articles,
   requests,
+  pages,
 } from "./routes/index.js";
 import { initializeDatabase } from "./data/database.js";
 
@@ -50,6 +51,7 @@ app.use("/api/regions", regions);
 app.use("/api/pricing", pricing);
 app.use("/api/articles", articles);
 app.use("/api/requests", requests);
+app.use("/api/pages", pages);
 app.use("/api/auth", auth);
 app.use("/api/uploads", upload);
 app.use("/api/dashboard", dashboard);

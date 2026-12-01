@@ -7,6 +7,7 @@ import {
   Newspaper,
   Inbox,
   LogOut,
+  Truck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -16,6 +17,7 @@ const nav = [
   { to: "/admin/regions", label: "Регионы", icon: MapPin },
   { to: "/admin/pricing", label: "Цены", icon: Coins },
   { to: "/admin/articles", label: "Статьи", icon: Newspaper },
+  { to: "/admin/rus", label: "РФ–РБ", icon: Truck },
   { to: "/admin/requests", label: "Заявки", icon: Inbox },
 ];
 

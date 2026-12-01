@@ -5,4 +5,5 @@ admin/.env
 admin/uploads/
 ftp-download/
 live-reference/
+photo/
 .DS_Store

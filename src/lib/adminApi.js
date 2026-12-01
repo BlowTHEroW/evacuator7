@@ -81,6 +81,12 @@ export const adminApi = {
   regions: crud("/api/regions"),
   pricing: crud("/api/pricing"),
   articles: crud("/api/articles"),
+  pages: {
+    list: (token) => request("/api/pages", { token }),
+    get: (slug) => request(`/api/pages/${slug}`),
+    update: (token, slug, body) =>
+      request(`/api/pages/${slug}`, { method: "PUT", token, body }),
+  },
   requests: {
     list: (token) => request("/api/requests", { token }),
     create: (body) => request("/api/requests", { method: "POST", body }),

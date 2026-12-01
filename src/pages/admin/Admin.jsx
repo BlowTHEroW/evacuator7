@@ -7,6 +7,7 @@ import DashboardPage from "./Dashboard";
 import PricingAdmin from "./PricingAdmin";
 import ArticlesAdmin from "./ArticlesAdmin";
 import RequestsAdmin from "./RequestsAdmin";
+import RusPageAdmin from "./RusPageAdmin";
 import Login from "./Login";
 
 function Protected({ isAuthenticated, user, onLogout, children }) {
@@ -71,6 +72,7 @@ export default function Admin() {
       <Route path="regions" element={wrap(<RegionsPage getToken={getToken} />)} />
       <Route path="pricing" element={wrap(<PricingAdmin getToken={getToken} />)} />
       <Route path="articles" element={wrap(<ArticlesAdmin getToken={getToken} />)} />
+      <Route path="rus" element={wrap(<RusPageAdmin getToken={getToken} />)} />
       <Route path="requests" element={wrap(<RequestsAdmin getToken={getToken} />)} />
       <Route path="*" element={<Navigate to="/admin" replace />} />
     </Routes>

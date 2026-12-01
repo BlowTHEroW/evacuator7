@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Plus, Trash2, Edit2, FileText } from "lucide-react";
 import { adminApi } from "@/lib/adminApi";
+import HtmlEditor from "@/components/admin/HtmlEditor";
 
 export default function ServicesPage({ getToken }) {
   const [services, setServices] = useState([]);
@@ -186,13 +187,11 @@ export default function ServicesPage({ getToken }) {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Контент (HTML)</label>
-              <textarea
+              <label className="block text-sm font-medium mb-1">Контент</label>
+              <HtmlEditor
                 value={formData.content || ""}
-                onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                className="w-full px-3 py-2 border rounded font-mono text-sm"
-                rows="8"
-                required
+                onChange={(html) => setFormData({ ...formData, content: html })}
+                minHeight={280}
               />
             </div>
           </div>

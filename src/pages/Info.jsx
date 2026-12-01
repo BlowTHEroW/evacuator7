@@ -7,13 +7,13 @@ import { adminApi, mediaUrl } from "@/lib/adminApi";
 
 function toCard(item) {
   if (item.link) {
-    return { ...item, image: mediaUrl(item.image || "/images/info.png") };
+    return { ...item, image: mediaUrl(item.image || "/images/info.jpg") };
   }
   return {
     title: item.title,
     subtitle: item.subtitle || "",
     author: item.author || "Evacuator7",
-    image: mediaUrl(item.image || "/images/info.png"),
+    image: mediaUrl(item.image || "/images/info.jpg"),
     link: `/info/${item.slug}`,
   };
 }

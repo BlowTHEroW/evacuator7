@@ -83,11 +83,13 @@ async function seed() {
     { default: regions },
     { default: infoItems },
     { default: articleContents },
+    { default: defaultRusPage },
   ] = await Promise.all([
     loadModule("src/data/services.js"),
     loadModule("src/data/regions.js"),
     loadModule("src/data/infoitems.js"),
     loadModule("src/data/articleContents.js"),
+    loadModule("src/data/defaultRusPage.js"),
   ]);
 
   const cleanedServices = services.map(cleanService);
@@ -112,7 +114,7 @@ async function seed() {
       slug,
       subtitle: item.subtitle || "",
       author: item.author || "Evacuator7",
-      image: item.image || "/images/info.png",
+      image: item.image || "/images/info.jpg",
       metaTitle: item.title,
       metaDescription: item.subtitle || item.title,
       content: articleContents[slug] || "",
@@ -127,6 +129,15 @@ async function seed() {
   await writeCollection("regions", cleanedRegions);
   await writeCollection("pricing", pricing);
   await writeCollection("articles", articles);
+
+  const pages = {
+    [defaultRusPage.slug]: {
+      ...defaultRusPage,
+      createdAt: now,
+      updatedAt: now,
+    },
+  };
+  await writeCollection("pages", pages);
 
   const sampleRequests = [
     {
@@ -143,7 +154,7 @@ async function seed() {
   await writeCollection("requests", sampleRequests);
 
   console.log(
-    `Seeded services=${cleanedServices.length}, regions=${cleanedRegions.length}, pricing=${pricing.length}, articles=${articles.length}`
+    `Seeded services=${cleanedServices.length}, regions=${cleanedRegions.length}, pricing=${pricing.length}, articles=${articles.length}, pages=${Object.keys(pages).length}`
   );
 }
 

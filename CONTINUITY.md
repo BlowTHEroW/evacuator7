@@ -8,12 +8,21 @@
 - Стек сайта: Vite + React + React Router + Tailwind
 - Админ API: Express в папке `admin/`, JSON-файлы в `admin/data/`
 
-## Важно про git / хостинг
-- GitHub-аккаунт `lowtheroow` **suspended** → `git fetch/push` на origin не работает
-- На хостинге (cPanel/FTP) лежит только **production build**, исходников нет
-- FTP пользователь `cursor` создавался для выгрузки; пароль не хранить в репо
+## Git
+- Remote: `https://github.com/BlowTHEroW/evacuator7.git` (аккаунт **BlowTHEroW**)
+- Старый `lowtheroow` — suspended, не использовать
+- Ветка с работой: локально `main` уже запушена на новый remote
+- PAT в чат не кидать; для терминала — `gh` в `~/.local/bin/gh` или Source Control в Cursor
+- `photo/` в `.gitignore` (исходники фото); в проде/репо — копии в `public/images/`
+
+## Хостинг
+- cPanel/FTP: только **production build**, исходников нет
+- FTP пользователь `cursor` (пароль не хранить в репо)
 - Сайт на хосте: `/www/evakuator7.by`
-- Старый WordPress: `/www/spasminsk.by` (не основной сайт)
+- Старый WordPress: `/www/spasminsk.by` (не основной)
+- **Фронт на хосте:** `npm run build` → залить `dist/` (сохранить `.htaccess`, robots, sitemap, yandex_*)
+- **Бэк на хосте:** нужен Node.js (Setup Node.js App / VPS). Сейчас на проде только статический фронт; API локально или отдельно
+- Перед билдом на прод: `VITE_ADMIN_API=https://…` (URL живого API)
 
 ## Запуск локально
 ```bash
@@ -23,78 +32,77 @@ npm run dev
 # админ API
 cd admin && npm run dev
 ```
-- Сайт: http://localhost:5173
+- Сайт: http://localhost:5173 (или http://127.0.0.1:5173)
 - Админка UI: http://localhost:5173/admin
 - API: http://localhost:3001
-- Логин админки: `admin@evacuator7.by` / `Admin@123` (см. `admin/.env`)
+- Логин: `admin@evacuator7.by` / `Admin@123` (см. `admin/.env`)
 
 ## Секреты / env
 - Корневой `.env` (не коммитить): `VITE_ADMIN_API`, `VITE_TG_BOT_TOKEN`, `VITE_TG_CHAT_ID`
 - Пример: `.env.example`
 - `admin/.env`: PORT, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, ALLOWED_ORIGINS
-- Telegram-токен раньше был захардкожен в `Request.jsx` — вынесен в env
 
-## SEO (уже сделано и залито на evakuator7.by)
-- Убран `noindex`
-- Canonical/domain = `https://evakuator7.by` (не spasminsk.by)
-- Исправлен битый sitemap (были 404-URL вроде `evakuaciya-gruzovika`, `minskij-rajon`)
-- Добавлены 301 редиректы в `.htaccess`
-- FAQ на главной, schema, robots, yandex verify file
-- После деплоя: переотправить sitemap в GSC и Яндекс.Вебмастер
+## SEO (уже сделано; на проде залито ранее)
+- Canonical/domain = `https://evakuator7.by`, без `noindex`
+- Sitemap/robots/.htaccess 301, FAQ, schema, yandex verify
+- После нового деплоя: переотправить sitemap в GSC и Яндекс.Вебмастер
 
-Ключевые SEO-файлы:
-- `src/components/Seo.jsx`
-- `src/data/resolveSeo.js`
-- `src/data/schema.js`
-- `src/data/seoConfig.js`
-- `public/sitemap.xml`, `public/robots.txt`, `public/.htaccess`
-
-## Админка (текущее состояние)
+## Админка
 ### Backend `admin/`
 - JSON store: `admin/src/data/store.js`, `database.js`
-- Работает: auth JWT, services, regions, pricing, articles, requests, dashboard, uploads
+- API: auth JWT, services, regions, pricing, articles, requests, pages, dashboard, uploads
 - Seed: `cd admin && npm run seed`
-  - 9 services, 7 regions, 15 pricing, 8 articles (с полным HTML content)
+  - 9 services, 7 regions, 15 pricing, 8 articles (HTML), pages (`rossiya-belarus`)
 
-### Frontend admin UI
-- Роут: `/admin/*` (без Header/Footer сайта)
-- Страницы: dashboard, services, regions, pricing, articles, requests
-- API-клиент: `src/lib/adminApi.js`
+### Frontend admin UI (`/admin/*`)
+- dashboard, services, regions, pricing, articles, **rus (РФ–РБ)**, requests
+- HTML-редактор TipTap: `src/components/admin/HtmlEditor.jsx` (услуги, регионы, статьи, РФ–РБ)
+- Загрузка обложек статей: `type: "image"` + `POST /api/uploads` → `admin/uploads/`
+- API-клиент: `src/lib/adminApi.js` (`mediaUrl`, `pages`, `upload`)
 
 ### Синхронизация сайт ↔ админка
-- `/ceny` — pricing из API (+ fallback `src/data/defaultPricing.js`)
-- `/info` — articles из API (+ fallback `src/data/infoitems.js`)
-- `/info/:slug` — HTML из API (+ fallback `src/data/articleContents.js`)
-- `/uslugi`, `/uslugi/:slug`, Header dropdown — services из API (+ fallback `src/data/services.js`)
-- `/regiony/:slug`, Header dropdown — regions из API (+ fallback `src/data/regions.js`)
-- Иконки услуг: API хранит имя (`"Car"`), резолв в `src/lib/serviceIcons.js`
-- SEO resolve (`resolveSeo.js`) пока ещё из статики — ок для билда без API
-- `npm run seed` подтягивает HTML статей из `src/data/articleContents.js`
-- Загрузка обложек статей: `POST /api/uploads` → `admin/uploads/`, в админке поле `type: "image"`; URL вида `/uploads/...` резолвится через `mediaUrl()`
+- `/ceny` — pricing API + fallback
+- `/info`, `/info/:slug` — articles API + fallback (`infoitems.js`, `articleContents.js`)
+- `/uslugi`, `/uslugi/:slug`, Header — services API + fallback
+- `/regiony/:slug`, Header — regions API + fallback
+- `/rossiya-belarus` — pages API + `defaultRusPage.js`; админка `/admin/rus`
+- Иконки услуг: строка в JSON → `serviceIcons.js`
+- SEO `resolveSeo.js` пока из статики
+
+## Фото (текущее состояние)
+- Исходники пользователя: папка `photo/` (gitignored)
+- Разложены в `public/images/`:
+  - `fleet/fleet-01…10.jpg` — галерея на главной («Наша техника в работе»)
+  - `articles/01…08.jpg` — обложки статей (вместо info.png)
+  - `regions/*.jpg`, `services/*.jpg` — файлы есть, но **на карточках услуг фото пока не показываем** (не соответствуют услугам)
+  - `evakuator.jpg`, `info.jpg` — общие
+- Намерение: позже сделать **отдельное фото под каждую услугу**, тогда вернуть показ на `/uslugi` и в популярных услугах
 
 ## Что делать дальше (приоритет)
-1. UX админки при необходимости (сортировка, preview HTML статей/услуг)
-2. Прод: админ API на хостинг или отдельный backend; сейчас на проде только статический фронт
-3. Новый git remote (раз GitHub забанен) — Origin/другой аккаунт
-4. Не заливать локальный `dist` вслепую поверх прода без проверки домена `evakuator7.by`
-5. Опционально: SEO/`resolveSeo` тоже через API или prebuild snapshot
+1. Прод: поднять admin API (Node на хосте / отдельный сервис) + пересобрать фронт с `VITE_ADMIN_API`
+2. Фото под каждую услугу → снова показать на карточках услуг
+3. UX админки (сортировка, polish)
+4. Не заливать `dist` вслепую поверх прода без проверки `evakuator7.by`
+5. Опционально: SEO/`resolveSeo` из API
 
 ## Полезные пути
 ```
-src/App.jsx                 # роуты сайта + admin
-src/pages/admin/*           # UI админки
-src/components/Request.jsx  # заявки → API + Telegram
-src/data/articleContents.js # HTML статей для seed/fallback
-src/lib/serviceIcons.js     # map icon name → lucide
-src/lib/matchBySlug.js      # slug/url match helpers
-admin/src/index.js          # Express entry
-admin/data/*.json           # данные админки
-ftp-download/               # снимок прода с FTP (локально)
-CONTINUITY.md               # этот файл
+src/App.jsx                      # роуты сайта + admin
+src/pages/admin/RusPageAdmin.jsx # редактор РФ–РБ
+src/components/admin/HtmlEditor.jsx
+src/components/admin/ResourceCrud.jsx
+src/data/defaultRusPage.js
+src/data/articleContents.js
+src/lib/adminApi.js
+admin/src/routes/pagesRoutes.js
+admin/data/pages.json
+public/images/fleet|articles|services|regions
+CONTINUITY.md
 ```
 
 ## Деплой сайта
 ```bash
+# в .env перед билдом указать прод API, если уже есть
 npm run build
 # залить содержимое dist/ в /www/evakuator7.by
 # сохранить .htaccess, robots.txt, sitemap.xml, yandex_*.html

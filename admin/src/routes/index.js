@@ -6,3 +6,4 @@ export { default as upload } from "./uploadRoutes.js";
 export { default as pricing } from "./pricingRoutes.js";
 export { default as articles } from "./articlesRoutes.js";
 export { default as requests } from "./requestsRoutes.js";
+export { default as pages } from "./pagesRoutes.js";

@@ -12,7 +12,7 @@ const EXTRA_META = {
     title: "Эвакуатор из браузера или приложения: что выбрать?",
     subtitle: "3 мин. чтения",
     author: "Evacuator7",
-    image: "/images/info.png",
+    image: "/images/info.jpg",
   },
 };
 
@@ -24,7 +24,7 @@ function buildFallback(slug) {
   const extra = EXTRA_META[slug];
   return {
     title: card?.title || extra?.title || slug,
-    image: mediaUrl(card?.image || extra?.image || "/images/info.png"),
+    image: mediaUrl(card?.image || extra?.image || "/images/info.jpg"),
     author: card?.author || extra?.author || "Evacuator7",
     readTime: card?.subtitle || extra?.subtitle || "",
     contentHtml: html,
@@ -36,7 +36,7 @@ function fromApiItem(item) {
   if (!contentHtml && !item.title) return null;
   return {
     title: item.title,
-    image: mediaUrl(item.image || "/images/info.png"),
+    image: mediaUrl(item.image || "/images/info.jpg"),
     author: item.author || "Evacuator7",
     readTime: item.subtitle || "",
     contentHtml,
