@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import staticRegions from "@/data/regions";
 import { adminApi } from "@/lib/adminApi";
 import { matchBySlug, activeSorted } from "@/lib/matchBySlug";
+import { minskDistricts, minskMicrodistricts, siteConfig } from "@/data/siteConfig";
 
 export default function Region() {
   const { slug } = useParams();
@@ -44,8 +45,9 @@ export default function Region() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <PageHeader
+        showStats
         title={region.title}
-        subtitle="Работаем круглосуточно. Прибудем от 15 минут."
+        subtitle={`Работаем круглосуточно. Подача ${siteConfig.commercial.etaShort}, цена ${siteConfig.commercial.minPriceLabel}.`}
       />
 
       <div className="max-w-7xl mx-auto px-4">
@@ -56,6 +58,38 @@ export default function Region() {
             className="prose prose-lg max-w-none"
             dangerouslySetInnerHTML={{ __html: region.content }}
           />
+
+          {(region.slug === "minsk" || slug === "minsk") && (
+            <section id="rayony" className="mt-12 not-prose">
+              <h2 className="text-2xl font-bold mb-3">Районы и микрорайоны Минска</h2>
+              <p className="text-gray-700 mb-6">
+                Эвакуатор выезжает по всему городу: от центра до удалённых микрорайонов. Назовите
+                ориентир диспетчеру — направим ближайшую машину.
+              </p>
+              <p className="text-sm font-semibold text-gray-500 mb-2">Административные районы</p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {minskDistricts.map((name) => (
+                  <span
+                    key={name}
+                    className="text-sm px-3 py-1.5 rounded-full bg-orange-50 text-orange-800"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+              <p className="text-sm font-semibold text-gray-500 mb-2">Микрорайоны</p>
+              <div className="flex flex-wrap gap-2">
+                {minskMicrodistricts.map((name) => (
+                  <span
+                    key={name}
+                    className="text-sm px-3 py-1.5 rounded-full bg-gray-100 text-gray-700"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </div>
