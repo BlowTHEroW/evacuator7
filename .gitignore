@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+admin/.env
+admin/uploads/
+ftp-download/
+live-reference/
+.DS_Store

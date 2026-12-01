@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PhoneCall, Clock, MapPin, Truck, MessageCircle, Coins, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 import Request from "@/components/Request";
 import PageHeader from "@/components/PageHeader";
-import Seo from "@/components/Seo";
-import { seoConfig } from "@/data/seoConfig";
+import { faqItems } from "@/data/faq";
 
 export default function Home() {
     return (
@@ -20,6 +20,7 @@ export default function Home() {
                 <div className="max-w-5xl mx-auto px-4 mt-6 text-center">
                     <p className="text-lg text-gray-700 leading-relaxed">
                         Когда вам срочно нужен эвакуатор в Минске, важно выбрать надёжного исполнителя с прозрачными условиями.
+                        Evacuator7 выезжает 24/7 по Минску и Минской области: ДТП, поломка, доставка на СТО.
                         Мы предлагаем не просто буксировку, а полный комплекс услуг с гарантией безопасности вашего автомобиля.
                     </p>
                 </div>
@@ -72,19 +73,19 @@ export default function Home() {
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                         {[{
                             title: "Эвакуация легкового авто",
-                            link: "/uslugi/legkovoy",
+                            link: "/uslugi/evakuaciya-avto",
                             icon: <Truck className="w-8 h-8 text-orange-500 mb-2" />,
                         }, {
                             title: "Эвакуация грузового авто",
-                            link: "/uslugi/gruzovoy",
+                            link: "/uslugi/evakuaciya-gruzovoy",
                             icon: <Truck className="w-8 h-8 text-orange-500 mb-2" />,
                         }, {
                             title: "Эвакуация мотоцикла",
-                            link: "/uslugi/moto",
+                            link: "/uslugi/evakuaciya-motocikla",
                             icon: <Truck className="w-8 h-8 text-orange-500 mb-2" />,
                         }, {
                             title: "Эвакуатор с манипулятором",
-                            link: "/uslugi/manipulyator",
+                            link: "/uslugi/evakuaciya-s-manipulyatorom",
                             icon: <Truck className="w-8 h-8 text-orange-500 mb-2" />,
                         }].map((item, i) => (
                             <motion.div
@@ -97,9 +98,9 @@ export default function Home() {
                                     <CardContent className="p-6 flex flex-col items-center text-center">
                                         {item.icon}
                                         <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                                        <a href={item.link} className="mt-auto text-orange-500 font-medium hover:underline">
+                                        <Link to={item.link} className="mt-auto text-orange-500 font-medium hover:underline">
                                             Подробнее →
-                                        </a>
+                                        </Link>
                                     </CardContent>
                                 </Card>
                             </motion.div>
@@ -116,7 +117,9 @@ export default function Home() {
                 <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.6 }} className="bg-gray-100 py-10 text-center">
                     <h2 className="text-2xl font-semibold mb-4">Стоимость эвакуации</h2>
                     <p className="text-gray-700 mb-2">Цена зависит от расстояния, типа авто и сложности погрузки. Минимальная стоимость – от 100 руб. Уточнить детали можно нажав на кнопку ниже ↓</p>
-                    <Button className="bg-orange-500 text-white px-6 py-2 rounded-full">Узнать больше</Button>
+                    <Button asChild className="bg-orange-500 text-white px-6 py-2 rounded-full">
+                        <Link to="/ceny">Узнать больше</Link>
+                    </Button>
                 </motion.section>
 
                 <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.6 }} className="py-10 bg-white text-center">
@@ -146,6 +149,18 @@ export default function Home() {
                         ))}
                     </div>
                 </motion.section>
+
+                <section className="py-12 max-w-3xl mx-auto">
+                    <h2 className="text-2xl font-semibold text-center mb-6">Частые вопросы об эвакуаторе</h2>
+                    <div className="space-y-4">
+                        {faqItems.map((item) => (
+                            <details key={item.question} className="rounded-lg border border-gray-200 p-4 text-left">
+                                <summary className="font-medium cursor-pointer">{item.question}</summary>
+                                <p className="mt-2 text-gray-700">{item.answer}</p>
+                            </details>
+                        ))}
+                    </div>
+                </section>
             </div>
         </div>
     );

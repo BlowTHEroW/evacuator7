@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Host: evakuator7.by
+Sitemap: https://evakuator7.by/sitemap.xml

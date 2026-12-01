@@ -1,0 +1,9 @@
+{
+  "admin@evacuator7.by": {
+    "id": "12ed82a6-7508-45c4-bb01-d7d0bfdc3a29",
+    "email": "admin@evacuator7.by",
+    "password": "$2a$10$sfaUKksm.jTmpPih.mBAzezI/EEGKsJPBP5L9abdrahKr.oSsGG0m",
+    "role": "admin",
+    "createdAt": "2026-11-28T18:18:34.545Z"
+  }
+}

@@ -1,268 +1,123 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import PageHeader from "@/components/PageHeader";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import infoItems from "@/data/infoitems";
+import articleContents from "@/data/articleContents";
+import { adminApi, mediaUrl } from "@/lib/adminApi";
 
-const articles = {
-    "evacuator-app-vs-browser": {
-        title: "Эвакуатор из браузера или приложения: что выбрать?",
-        image: "/images/info.png",
-        readTime: "3 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>
-                    Современные пользователи все чаще задаются вопросом: что удобнее — вызвать эвакуатор через мобильное приложение или воспользоваться браузерной версией сайта? Оба варианта имеют свои плюсы, и выбор зависит от ваших предпочтений и ситуации.
-                </p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Приложение: скорость и автономность</h2>
-                <p>
-                    Мобильные приложения позволяют в несколько кликов вызвать эвакуатор, отслеживать статус машины и даже сохранять адреса. Однако для этого необходимо установить программу заранее.
-                </p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Браузер: не требует установки</h2>
-                <p>
-                    Браузерный вызов подходит для редких ситуаций. Это удобно, если вы не пользуетесь эвакуацией регулярно. Вы просто заходите на сайт и оставляете заявку, не загружая память телефона.
-                </p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Вывод</h2>
-                <p>
-                    Если вы часто пользуетесь услугами эвакуации — приложение даст больше удобства. В остальных случаях — сайт справится не хуже.
-                </p>
-            </>
-        ),
-    },
-    "chto-delat-srazu-posle-polomki-na-trasse": {
-        title: "Что делать сразу после поломки на трассе?",
-        image: "/images/info.png",
-        readTime: "4 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Поломка автомобиля посреди оживленной трассы — это всегда стресс. Однако правильные действия в первые минуты помогут избежать аварийных ситуаций и ускорить процесс эвакуации.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Алгоритм действий при внезапной остановке</h2>
-                <p>Если ваш автомобиль заглох или вы почувствовали неисправность, постарайтесь максимально прижаться к обочине и следуйте инструкции:</p>
-                <ol className="list-decimal pl-5 mt-6 mb-6 space-y-4">
-                    <li>
-                        <p><strong>Обозначьте ТС.</strong> Немедленно включите «аварийку». Это первый сигнал для других водителей, что вы неподвижны.</p>
-                    </li>
-                    <li>
-                        <p><strong>Выставьте знак аварийной остановки.</strong> В населенном пункте — на расстоянии 15 метров, вне населенного пункта — не менее 30 метров.</p>
-                    </li>
-                    <li>
-                        <p><strong>Наденьте световозвращающий жилет.</strong> Особенно в темное время суток. Вы должны быть заметны издалека.</p>
-                    </li>
-                    <li>
-                        <p><strong>Вызовите помощь.</strong> Сообщите диспетчеру ваши точные координаты или ориентиры (номер километра, название ближайшей деревни).</p>
-                    </li>
-                </ol>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Чего категорически нельзя делать?</h2>
-                <h3 className="text-1xl font-bold mb-4 mt-6">Находиться внутри авто на скоростной трассе</h3>
-                <p>Если есть риск наезда сзади, лучше выйти из машины и ожидать эвакуатор за пределами проезжей части (за отбойником).</p>
-                <h3 className="text-1xl font-bold mb-4 mt-6">Пытаться буксировать авто с АКПП на тросе</h3>
-                <p>Для большинства современных машин с АКПП буксировка на гибкой сцепке запрещена — это может вывести коробку из строя. Только полная погрузка.</p>
-            </>
-        ),
-    },
-    "osobennosti-ehvakuacii-elektromobilej-i-gibridov": {
-        title: "Особенности эвакуации электромобилей и гибридов",
-        image: "/images/info.png",
-        readTime: "4 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Электромобили становятся все популярнее, но их транспортировка имеет свои строгие правила. Если разрядился аккумулятор или произошел сбой, обычный способ перевозки может навредить авто.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Почему нельзя буксировать электромобиль?</h2>
-                <p>В отличие от авто с ДВС, колеса электрокара связаны с электродвигателем. При вращении колес мотор начинает работать как генератор.</p>
-                <ol className="list-decimal pl-5 mt-6 mb-6 space-y-4">
-                    <li>
-                        <p><strong>Перегрев инвертора.</strong> Если система охлаждения не работает, вырабатываемая энергия может сжечь электронику.</p>
-                    </li>
-                    <li>
-                        <p><strong>Риск возгорания батареи.</strong> Избыточный ток при буксировке может привести к критическому перегреву ячеек.</p>
-                    </li>
-                </ol>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Как правильно перевозить электрокар?</h2>
-                <h3 className="text-1xl font-bold mb-4 mt-6">Использование манипулятора</h3>
-                <p>Если колеса заблокированы или машина находится в паркинге, лучше всего вызвать эвакуатор с краном-манипулятором для бережного подъема.</p>
-                <h3 className="text-1xl font-bold mb-4 mt-6">Режим транспортировки (Transport Mode)</h3>
-                <p>Перед погрузкой проверьте, есть ли в меню вашего авто специальный режим для перевозки. Он разблокирует стояночный тормоз.</p>
-            </>
-        ),
-    },
-    "kakie-dokumenty-nuzhny-dlya-ehvakuacii-avto-v-2026-godu": {
-        title: "Какие документы нужны для эвакуации авто в 2026 году?",
-        image: "/images/info.png",
-        readTime: "3 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Чтобы эвакуация прошла быстро и без юридических проволочек, водителю необходимо иметь при себе стандартный набор документов.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Обязательный перечень документов</h2>
-                <ol className="list-decimal pl-5 mt-6 mb-6 space-y-4">
-                    <li>
-                        <p><strong>Свидетельство о регистрации ТС (техпаспорт).</strong> Подтверждает, что данный автомобиль не числится в угоне.</p>
-                    </li>
-                    <li>
-                        <p><strong>Водительское удостоверение.</strong> Или документ, удостоверяющий личность (паспорт).</p>
-                    </li>
-                    <li>
-                        <p><strong>Доверенность (если вы не собственник).</strong> У вас должно быть право на распоряжение данным имуществом.</p>
-                    </li>
-                </ol>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Эвакуация после ДТП</h2>
-                <p>Если машина перевозится с места аварии, желательно иметь при себе копию протокола или справку от ГАИ. Это снимет лишние вопросы у сотрудников дорожной службы при проверке эвакуатора.</p>
-                <p className="mt-4">Наша компания строго соблюдает законодательство РБ, обеспечивая прозрачность и безопасность каждой перевозки.</p>
-            </>
-        ),
-    },
-    "ehvakuaciya-zimoj-kak-podgotovitsya-i-ne-zamerznut": {
-        title: "Эвакуация зимой: как подготовиться и не замерзнуть",
-        image: "/images/info.png",
-        readTime: "5 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Зимний период — самое сложное время для водителей в Беларуси. Морозы, гололед и снежные заносы увеличивают количество вызовов эвакуатора в разы.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Что делать, если машина заглохла в мороз?</h2>
-                <ol className="list-decimal pl-5 mt-6 mb-6 space-y-4">
-                    <li>
-                        <p><strong>Сохраняйте тепло.</strong> Если двигатель не заводится, тепло в салоне исчезнет за 15-20 минут. Держите в багажнике плед и термос с горячим чаем.</p>
-                    </li>
-                    <li>
-                        <p><strong>Очистите место для погрузки.</strong> Если машину занесло снегом, по возможности расчистите пространство вокруг колес — это ускорит работу водителя.</p>
-                    </li>
-                    <li>
-                        <p><strong>Предупредите о замерзших узлах.</strong> Если у вас замерз стояночный тормоз или пневмоподвеска, обязательно скажите об этом диспетчеру.</p>
-                    </li>
-                </ol>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Особенности зимней перевозки</h2>
-                <p>При низких температурах металл и пластик становятся хрупкими. Мы используем специальные синтетические стропы, которые не дубеют на морозе и не царапают кузов вашего авто.</p>
-            </>
-        ),
-    },
-    "iz-chego-skladyvaetsya-stoimost-uslug-ehvakuatora": {
-        title: "Из чего складывается стоимость услуг эвакуатора?",
-        image: "/images/info.png",
-        readTime: "4 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Прозрачное ценообразование — основа доверия. Многие клиенты спрашивают, почему цена может отличаться от базового тарифа.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Основные факторы цены</h2>
-                <ol className="list-decimal pl-5 mt-6 mb-6 space-y-4">
-                    <li>
-                        <p><strong>Тип транспортного средства.</strong> Перевозка легкого седана дешевле, чем тяжелого внедорожника или микроавтобуса.</p>
-                    </li>
-                    <li>
-                        <p><strong>Расстояние.</strong> Складывается из подачи машины и километража до точки выгрузки.</p>
-                    </li>
-                    <li>
-                        <p><strong>Сложность погрузки.</strong> Заблокированные колеса, неисправное рулевое управление или нахождение авто в кювете требуют больше времени и оборудования.</p>
-                    </li>
-                </ol>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Ночные тарифы и праздники</h2>
-                <p>В нашей службе мы стараемся сохранять фиксированные цены даже в ночное время, чтобы помощь оставалась доступной тогда, когда она нужнее всего.</p>
-            </>
-        ),
-    },
-    "ehvakuaciya-iz-podzemnykh-parkingov-v-chem-slozhnost": {
-        title: "Эвакуация из подземных паркингов: в чем сложность?",
-        image: "/images/info.png",
-        readTime: "5 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Подземные паркинги — это «ночной кошмар» для обычного эвакуатора из-за низких потолков, крутых съездов и ограниченного пространства.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Почему обычный эвакуатор не проедет?</h2>
-                <p>Стандартная высота эвакуатора с платформой часто превышает высоту ограничителя на въезде в паркинг. В таких случаях мы используем спецтехнику:</p>
-                <h3 className="text-1xl font-bold mb-4 mt-6">Низкопрофильные эвакуаторы</h3>
-                <p>Специальные машины с уменьшенной габаритной высотой, которые проходят по всем стандартам современных ТЦ и жилых комплексов.</p>
-                <h3 className="text-1xl font-bold mb-4 mt-6">Подкатные тележки</h3>
-                <p>Если авто невозможно завести или разблокировать колеса, мы используем тележки, чтобы аккуратно выкатить машину на открытую площадку для погрузки.</p>
-            </>
-        ),
-    },
-    "bezopasnost-avto-kak-proverit-nadezhnost-perevozchika": {
-        title: "Безопасность авто: как проверить надежность перевозчика?",
-        image: "/images/info.png",
-        readTime: "3 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Передавая ключи от автомобиля водителю эвакуатора, вы доверяете ему дорогое имущество. Вот как убедиться в профессионализме службы.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Чек-лист перед погрузкой</h2>
-                <ol className="list-decimal pl-5 mt-6 mb-6 space-y-4">
-                    <li>
-                        <p><strong>Фотофиксация.</strong> Сделайте фото авто со всех сторон до начала погрузки. Это нормальная практика.</p>
-                    </li>
-                    <li>
-                        <p><strong>Проверка креплений.</strong> Убедитесь, что колеса зафиксированы минимум двумя ремнями. Автомобиль не должен «раскачиваться» на платформе.</p>
-                    </li>
-                    <li>
-                        <p><strong>Документы службы.</strong> Профессиональный перевозчик всегда предоставит чек и акт выполненных работ по завершении.</p>
-                    </li>
-                </ol>
-                <p>Мы несем полную материальную ответственность за ваш автомобиль с момента заезда на платформу до выгрузки в пункте назначения.</p>
-            </>
-        ),
-    },
-    "vidy-ehvakuatorov-kakoj-nuzhen-imenno-vam": {
-        title: "Виды эвакуаторов: какой нужен именно вам?",
-        image: "/images/info.png",
-        readTime: "4 мин. чтения",
-        author: "Evacuator7",
-        content: (
-            <>
-                <p>Не каждый эвакуатор одинаково полезен в конкретной ситуации. Понимание видов техники поможет вам правильно составить заявку.</p>
-                <h2 className="text-2xl font-bold mb-6 mt-6">Основные типы техники</h2>
-                <h3 className="text-1xl font-bold mb-4 mt-6">С ломаной платформой и лебедкой</h3>
-                <p>Самый распространенный и бюджетный вариант. Подходит для большинства исправных авто, которые могут катиться.</p>
-                <h3 className="text-1xl font-bold mb-4 mt-6">С гидравлической сдвижной платформой</h3>
-                <p>Платформа съезжает на землю под малым углом. Идеально для машин с низким клиренсом (спорткары) или сильными повреждениями.</p>
-                <h3 className="text-1xl font-bold mb-4 mt-6">С манипулятором (КМУ)</h3>
-                <p>Незаменим, если авто зажато другими машинами, находится в кювете или имеет заблокированную трансмиссию.</p>
-            </>
-        ),
-    },
+const EXTRA_META = {
+  "evacuator-app-vs-browser": {
+    title: "Эвакуатор из браузера или приложения: что выбрать?",
+    subtitle: "3 мин. чтения",
+    author: "Evacuator7",
+    image: "/images/info.png",
+  },
 };
 
+function buildFallback(slug) {
+  const html = articleContents[slug];
+  if (!html) return null;
+
+  const card = infoItems.find((item) => item.link === `/info/${slug}`);
+  const extra = EXTRA_META[slug];
+  return {
+    title: card?.title || extra?.title || slug,
+    image: mediaUrl(card?.image || extra?.image || "/images/info.png"),
+    author: card?.author || extra?.author || "Evacuator7",
+    readTime: card?.subtitle || extra?.subtitle || "",
+    contentHtml: html,
+  };
+}
+
+function fromApiItem(item) {
+  const contentHtml = item.content || articleContents[item.slug] || "";
+  if (!contentHtml && !item.title) return null;
+  return {
+    title: item.title,
+    image: mediaUrl(item.image || "/images/info.png"),
+    author: item.author || "Evacuator7",
+    readTime: item.subtitle || "",
+    contentHtml,
+  };
+}
+
 export default function ArticlePage() {
-    const { slug } = useParams();
-    const article = articles[slug];
+  const { slug } = useParams();
+  const [article, setArticle] = useState(() => buildFallback(slug));
+  const [checked, setChecked] = useState(false);
 
-    if (!article) {
-        return <div className="text-center py-20 text-xl font-bold">Статья не найдена</div>;
-    }
+  useEffect(() => {
+    setArticle(buildFallback(slug));
+    setChecked(false);
 
+    let alive = true;
+    adminApi.articles
+      .list()
+      .then((data) => {
+        if (!alive || !Array.isArray(data) || !data.length) return;
+        const found = data.find(
+          (item) => item.slug === slug && item.isActive !== false
+        );
+        if (!found) return;
+        const mapped = fromApiItem(found);
+        if (mapped?.contentHtml) setArticle(mapped);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (alive) setChecked(true);
+      });
+
+    return () => {
+      alive = false;
+    };
+  }, [slug]);
+
+  if (!article && checked) {
     return (
-        <div className="min-h-screen bg-white text-gray-900">
-            <PageHeader
-                title={article.title}
-                subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
-            />
-            <div className="max-w-7xl mx-auto px-4"><Breadcrumbs /></div>
-            <div className="max-w-3xl mx-auto px-4 py-12">
-                <motion.img
-                    src={article.image}
-                    alt={article.title}
-                    className="rounded-lg mb-6 w-full object-cover shadow-lg"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                />
-
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    className="prose prose-lg max-w-none text-gray-800"
-                >
-                    {article.content}
-                    <div className="mt-12 pt-6 border-t border-gray-100 flex items-center justify-between text-gray-500 text-sm">
-                        <span>Автор: <strong>{article.author}</strong></span>
-                        <span>{article.readTime}</span>
-                    </div>
-                </motion.div>
-            </div>
-        </div>
+      <div className="text-center py-20 text-xl font-bold">Статья не найдена</div>
     );
+  }
+
+  if (!article) {
+    return <div className="text-center py-20 text-gray-500">Загрузка…</div>;
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      <PageHeader
+        title={article.title}
+        subtitle="Прибудем за 15 минут. Работаем 24/7 по всей Беларуси."
+      />
+      <div className="max-w-7xl mx-auto px-4">
+        <Breadcrumbs />
+      </div>
+      <div className="max-w-3xl mx-auto px-4 py-12">
+        <motion.img
+          src={article.image}
+          alt={article.title}
+          className="rounded-lg mb-6 w-full object-cover shadow-lg"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        />
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="prose prose-lg max-w-none text-gray-800"
+        >
+          <div dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
+          <div className="mt-12 pt-6 border-t border-gray-100 flex items-center justify-between text-gray-500 text-sm">
+            <span>
+              Автор: <strong>{article.author}</strong>
+            </span>
+            <span>{article.readTime}</span>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
 }

@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Старые URL из sitemap → актуальные
+  RewriteRule ^uslugi/evakuaciya-gruzovika/?$ /uslugi/evakuaciya-gruzovoy [R=301,L]
+  RewriteRule ^uslugi/evakuaciya-fur/?$ /uslugi/evakuaciya-fury [R=301,L]
+  RewriteRule ^uslugi/evakuaciya-avtobusa/?$ /uslugi/evakuaciya-avtobus [R=301,L]
+  RewriteRule ^regiony/minskij-rajon/?$ /regiony/minsk [R=301,L]
+  RewriteRule ^main/regiony/minsk/?$ /regiony/minsk [R=301,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

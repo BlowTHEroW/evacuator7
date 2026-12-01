@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,72 +12,47 @@ import Contacts from "./pages/Contacts";
 import Article from "@/pages/Article";
 import Seo from "@/components/Seo";
 import Service from "@/pages/Service";
-import { seoConfig } from "@/data/seoConfig";
-import services from "@/data/services";
 import Region from "@/pages/Region";
-import regions from "@/data/regions";
-
+import Admin from "./pages/admin/Admin";
+import { resolveSeo } from "@/data/resolveSeo";
 
 export default function App() {
-    const location = useLocation();
-    const path = location.pathname;
+  const location = useLocation();
+  const seo = resolveSeo(location.pathname);
+  const isAdmin = location.pathname.startsWith("/admin");
 
-    // SEO по умолчанию
-    let seo = { title: "Evacuator7", description: "Эвакуатор в Минске и Беларуси" };
-
-    // Определяем SEO для статичных страниц
-    if (path === "/") seo = seoConfig.home;
-    else if (path.startsWith("/services")) seo = seoConfig.services;
-    else if (path.startsWith("/pricing")) seo = seoConfig.pricing;
-    else if (path.startsWith("/regions")) seo = seoConfig.regions;
-    else if (path.startsWith("/contacts")) seo = seoConfig.contacts;
-    else if (path.startsWith("/info")) seo = seoConfig.info;
-    else if (path.startsWith("/rossiya-belarus")) seo = seoConfig.rus;
-
-    // Для конкретных услуг
-    if (path.startsWith("/services/")) {
-        const slug = path.replace("/services/", "");
-        const service = services.find((s) => s.slug === slug);
-        if (service) {
-            seo = {
-                title: service.metaTitle || service.title,
-                description: service.metaDescription || service.preview,
-            };
-        }
-    }
-
-    if (path.startsWith("/regions/")) {
-        const slug = path.replace("/regions/", "");
-        const service = regions.find((s) => s.slug === slug);
-        if (service) {
-            seo = {
-                title: service.metaTitle || service.title,
-                description: service.metaDescription || service.preview,
-            };
-        }
-    }
-
+  if (isAdmin) {
     return (
-        <div className="min-h-screen bg-white text-gray-900">
-            <Seo title={seo.title} description={seo.description} />
-            <Header />
-
-            <main>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/uslugi" element={<Services />} />
-                    <Route path="/uslugi/:slug" element={<Service/>} />
-                    <Route path="/info" element={<Info />} />
-                    <Route path="/regiony" element={<Regions />} />
-                    <Route path="/ceny" element={<Pricing />} />
-                    <Route path="/rossiya-belarus" element={<Rus />} />
-                    <Route path="/contacts" element={<Contacts />} />
-                    <Route path="/info/:slug" element={<Article />} />
-                    <Route path="/regiony/:slug" element={<Region />} />
-                </Routes>
-            </main>
-
-            <Footer />
-        </div>
+      <Routes>
+        <Route path="/admin/*" element={<Admin />} />
+      </Routes>
     );
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      <Seo {...seo} />
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/uslugi" element={<Services />} />
+          <Route path="/uslugi/evakuaciya-gruzovika" element={<Navigate to="/uslugi/evakuaciya-gruzovoy" replace />} />
+          <Route path="/uslugi/evakuaciya-fur" element={<Navigate to="/uslugi/evakuaciya-fury" replace />} />
+          <Route path="/uslugi/evakuaciya-avtobusa" element={<Navigate to="/uslugi/evakuaciya-avtobus" replace />} />
+          <Route path="/uslugi/:slug" element={<Service />} />
+          <Route path="/info" element={<Info />} />
+          <Route path="/regiony" element={<Regions />} />
+          <Route path="/regiony/minskij-rajon" element={<Navigate to="/regiony/minsk" replace />} />
+          <Route path="/main/regiony/minsk" element={<Navigate to="/regiony/minsk" replace />} />
+          <Route path="/ceny" element={<Pricing />} />
+          <Route path="/rossiya-belarus" element={<Rus />} />
+          <Route path="/contacts" element={<Contacts />} />
+          <Route path="/info/:slug" element={<Article />} />
+          <Route path="/regiony/:slug" element={<Region />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
 }
